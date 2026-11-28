@@ -66,11 +66,17 @@ public class AnimatedSprite : Sprite
             if(_currentFrame >= _animation.Frames.Count)
             {
                 _currentFrame = 0;
-                 return true; 
+                return true; 
             }
             sourceRegion = _animation.Frames[_currentFrame];
         }
         return false;
+    }
+
+    public void Reset()
+    {
+        _currentFrame = 0;
+
     }
    
 }

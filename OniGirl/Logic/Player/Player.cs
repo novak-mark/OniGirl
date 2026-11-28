@@ -130,7 +130,7 @@ public class Player
 
     public void TakeDMG(int DMG)
     {
-        currentHP =- DMG;
+        currentHP -= DMG;
         if(currentHP <= 0)
         {
             //player dead

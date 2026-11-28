@@ -13,6 +13,10 @@ public abstract class Enemy
 
     public int direction;
 
+    public int width;
+
+    public int height;
+
     public TextureAtlas gameAtlas;
 
    
@@ -22,6 +26,9 @@ public abstract class Enemy
     public Vector2 Origin;
 
     public SpriteEffects Effect;
+
+  
+
 
 
     public Enemy(TextureAtlas gameAtlas,Vector2 startPosition, int HP)
@@ -33,6 +40,12 @@ public abstract class Enemy
         this.currentHP = _maxHP;
 
         this.direction = 0;
+
+        this.width = 64;
+        this.height = 64;
+        
+
+       
     }
 
     public abstract void Update(GameTime gameTime);
@@ -41,10 +54,10 @@ public abstract class Enemy
 
     public void TakeDmg(int DMG)
     {
-        currentHP =- DMG;
+        currentHP -= DMG;
         if(currentHP <= 0)
         {
-            //player dead
+            Console.Write("enemy is dead");
         }
     }
 

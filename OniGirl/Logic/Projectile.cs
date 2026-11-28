@@ -3,6 +3,7 @@ using System.Transactions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using MonoGameLibrary;
 
 public class Projectile
 {
@@ -12,10 +13,10 @@ public class Projectile
 
     public Vector2 position;
 
-    public Rectangle projectileBoundingBox;
+    public Circle projectileBounds;
 
 
-    public float SPEED = 1.2f;
+    public float SPEED = 3.2f;
 
 
     public TextureAtlas gameAtlas;
@@ -49,13 +50,14 @@ public class Projectile
         this.velocity.X = SPEED;
 
         this.position.X -= velocity.X;
-
-        projectileBoundingBox = new Rectangle(
-        (int)(position.X - (_projectileSprite.sourceRegion.textureWidth / 2f)),
-        (int)(position.Y - (_projectileSprite.sourceRegion.textureHeight / 2f)),
-        _projectileSprite.sourceRegion.textureWidth,
-        _projectileSprite.sourceRegion.textureHeight
+        
+        projectileBounds = new Circle(
+            (int)(position.X + (_projectileSprite.sourceRegion.textureWidth * 0.5f)),
+            (int)(position.Y + (_projectileSprite.sourceRegion.textureHeight * 0.5f)),
+            (int) (_projectileSprite.sourceRegion.textureWidth * 0.5f)
         );
+        
+        
        
     }
 

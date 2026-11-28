@@ -8,7 +8,11 @@ public class PlayerAttack : PlayerState
    
     private AnimatedSprite _attackAnimation;
 
-    private Texture2D _hitboxText;
+    public Rectangle? _attackBounds;
+
+    //frames when the attack is active
+    private const int ActiveStartFrame = 2;
+    private const int ActiveEndFrame   = 4;
     public override AnimatedSprite playerAnimation => _attackAnimation;
 
    
@@ -44,13 +48,29 @@ public class PlayerAttack : PlayerState
     public override void Update(GameTime gameTime)
     {
         player.velocity = Vector2.Zero;
-        int current_frame = _attackAnimation.GetCurrentFrame();
 
-        Console.WriteLine(current_frame);
+        
         if(_attackAnimation.PlayOnce(gameTime))
         {
             player.SwitchState(player.idleState);
         }
+
+        int current_frame = _attackAnimation.GetCurrentFrame();
+
+        if(current_frame >= ActiveStartFrame && current_frame <= ActiveEndFrame)
+        {
+            _attackBounds = new Rectangle(
+            (int)(player.position.X - (player.width / 2f) + 125),
+            (int)(player.position.Y - (player.height / 2f)),
+            (int)player.width,
+            (int)player.height
+            );
+        }
+        else
+        {
+            _attackBounds = null;
+        }
+
        
 
         

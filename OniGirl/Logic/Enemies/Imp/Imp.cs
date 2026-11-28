@@ -9,9 +9,11 @@ public class Imp : Enemy
 
     public EnemyState idleState;
     public EnemyState hitState;
-
+    
 
     public SpriteEffects effect;
+
+    
 
 
 
@@ -19,8 +21,11 @@ public class Imp : Enemy
         : base(gameAtlas, startPosition, HP)
     {
         this.idleState = new ImpIdle(this);
+        this.hitState = new ImpHit(this);
 
         currentState = idleState;
+
+        
     } 
 
     public override void Update(GameTime gameTime)

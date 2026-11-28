@@ -29,7 +29,9 @@ public class Game1 : Game
 
     private Rectangle _playerBounds;
 
-    private Rectangle _attackBounds;
+    private Rectangle _enemyBoundingBox;
+
+   
 
     private Projectile _fireball;
 
@@ -108,7 +110,7 @@ public class Game1 : Game
 
         
 
-        _imp = new Imp(gameAtlas, new Vector2(1500,700),10);
+        _imp = new Imp(gameAtlas, new Vector2(1500,700),20);
 
         //for debuging collision
         _rectTexture = new Texture2D(GraphicsDevice, 1, 1);
@@ -141,11 +143,13 @@ public class Game1 : Game
             (int)_oniGirl.height
         );
 
-         _attackBounds = new Rectangle(
-            (int)(_oniGirl.position.X - (_oniGirl.width / 2f) + 125),
-            (int)(_oniGirl.position.Y - (_oniGirl.height / 2f)),
-            (int)_oniGirl.width,
-            (int)_oniGirl.height
+        
+
+        _enemyBoundingBox = new Rectangle(
+            (int)(_imp.position.X - (_imp.width / 2f)),
+            (int)(_imp.position.Y - (_imp.height / 2f)),
+            _imp.width,
+            _imp.height
         );
 
 
@@ -178,6 +182,13 @@ public class Game1 : Game
         {
             _fireball = null;
             _oniGirl.SwitchState(_oniGirl.hitState);
+        }
+        if(_oniGirl.currentState is PlayerAttack attack && attack._attackBounds is Rectangle rect 
+        &&_collisionController.DetectAttackCollision(rect,_enemyBoundingBox))
+        {
+            
+            _imp.SwitchState(_imp.hitState);
+            _imp.TakeDmg(2);
         }
 
             
@@ -218,13 +229,16 @@ public class Game1 : Game
         _spriteBatch.Draw(_backgroundFrontLayer, new Rectangle(0,0,_screenWidth,_screenHeight),Color.White);
 
 
-
-        _spriteBatch.Draw
+        if(_oniGirl.currentState is PlayerAttack attack && attack._attackBounds is Rectangle bounds)
+        {
+            _spriteBatch.Draw
             (
                 _attackTexture,
-                _attackBounds,
+                bounds,
                 Color.White
             );
+        }
+        
         
         _tileMap.Draw(_spriteBatch);
 
