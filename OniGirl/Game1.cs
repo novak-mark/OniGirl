@@ -22,18 +22,22 @@ public class Game1 : Game
 
     private Texture2D _rectTexture;
 
-     private Texture2D _attackTexture;
+    private Texture2D _attackTexture;
 
     private int _screenWidth;
     private int _screenHeight;
 
     private Rectangle _playerBounds;
 
+    private Rectangle _impBounds;
+
     private Rectangle _enemyBoundingBox;
 
    
 
     private Projectile _fireball;
+
+    private bool _playerHit;
 
     
     private TextureAtlas playerAtlas;
@@ -44,11 +48,17 @@ public class Game1 : Game
     
     private TextureRegion _playerportrait;
 
+    private TextureRegion _healthHeart;
+
+    private TextureRegion _healthHalf;
+
     private TileMap _tileMap;
 
     private TileSet _tileSet;
 
     private Vector2 _startPosition;
+
+    private int _impDirection;
 
 
     private CollisionController _collisionController;
@@ -97,7 +107,7 @@ public class Game1 : Game
 
         
 
-        _oniGirl = new Player(playerAtlas,100,new Vector2(500,750));
+        _oniGirl = new Player(playerAtlas,6,new Vector2(500,750));
 
         _fireball = new Projectile(gameAtlas,new Vector2(1500,720));
 
@@ -107,10 +117,15 @@ public class Game1 : Game
         _collisionController = new CollisionController();
 
         _playerportrait = playerAtlas.GetTextureRegion("portrait");
+        _healthHeart = gameAtlas.GetTextureRegion("heart");
+        _healthHalf = gameAtlas.GetTextureRegion("hearthalf");
 
         
 
         _imp = new Imp(gameAtlas, new Vector2(1500,700),20);
+        _impDirection = 1;
+
+        _playerHit = false;
 
         //for debuging collision
         _rectTexture = new Texture2D(GraphicsDevice, 1, 1);
@@ -141,6 +156,13 @@ public class Game1 : Game
             (int)(_oniGirl.position.Y - (_oniGirl.height / 2f)),
             (int)_oniGirl.width,
             (int)_oniGirl.height
+        );
+
+         _impBounds = new Rectangle(
+            (int)(_imp.position.X - (_imp.width / 2f)),
+            (int)(_imp.position.Y - (_imp.height / 2f)),
+            (int)_imp.width,
+            (int)_imp.height
         );
 
         
@@ -177,11 +199,40 @@ public class Game1 : Game
             );
             
         }
+          if(_collisionController.ScreenBounds(screenBounds,_impBounds))
+        {
+           
+            if(_impBounds.Left < screenBounds.Left)
+            {
+                _imp.position.X = screenBounds.Left + (_imp.width / 2f);
+                _impDirection = 1;
+                _imp.direction = 1;
+
+            }
+            else
+            {
+                _imp.position.X = screenBounds.Right - (_imp.width / 2f);
+                _impDirection = -1;
+                _imp.direction = 0;
+
+            }
+
+            _impBounds = new Rectangle(
+            (int)(_imp.position.X - (_imp.width / 2f)),
+            (int)(_imp.position.Y - (_imp.height / 2f)),
+            (int)_imp.width,
+            (int)_imp.height
+            );
+
+        }
+        
 
         if(_collisionController.DetectCollision(_playerBounds,_fireball))
         {
             _fireball = null;
             _oniGirl.SwitchState(_oniGirl.hitState);
+            _oniGirl.TakeDMG(1);
+            _playerHit = true;
         }
         if(_oniGirl.currentState is PlayerAttack attack && attack._attackBounds is Rectangle rect 
         &&_collisionController.DetectAttackCollision(rect,_enemyBoundingBox))
@@ -205,6 +256,8 @@ public class Game1 : Game
         
 
         _imp.Update(gameTime);
+
+        _imp.position.X += _imp.SPEED * _impDirection;
 
         if(_fireball != null)
         {
@@ -265,6 +318,23 @@ public class Game1 : Game
             SpriteEffects.FlipHorizontally,
             0.0f    
         );
+
+        TextureRegion currentHeartTexture = _playerHit ? _healthHalf : _healthHeart;
+
+
+        currentHeartTexture.Draw
+        (
+            _spriteBatch,
+            new Vector2(200,75),
+            Color.White,
+            0.0f,
+            Vector2.Zero,
+            new Vector2(2f,2f),
+            SpriteEffects.None,
+            0.0f    
+        );
+
+     
 
     
 

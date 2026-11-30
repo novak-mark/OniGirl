@@ -9,7 +9,8 @@ public class Imp : Enemy
 
     public EnemyState idleState;
     public EnemyState hitState;
-    
+    public float SPEED = 2.5f;
+
 
     public SpriteEffects effect;
 

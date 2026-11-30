@@ -12,8 +12,12 @@
         <Region name="imphit-3" x="1306"    y="384"   width="79"  height="69"/>
         <Region name="imphit-4" x="1385"    y="384"   width="79"  height="69"/>
 
-        <Region name="fireball" x="0"      y="384"      width="48"    height="32" />
-        <Region name="heart"   x="0"       y="896"   width="32"  height="28"/>
+        <Region name="fireball"    x="0"    y="384"   width="48"  height="32" />
+
+        <Region name="heart"       x="0"    y="576"   width="32"  height="32"/>
+        <Region name="hearthalf"   x="32"    y="576"   width="32"  height="32"/>
+        <Region name="heartempty"  x="64"    y="576"   width="32"  height="32"/>
+        
     </Regions>
     <Animations> 
         <Animation name="impidle" delay="70">
