@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
 using Microsoft.Xna.Framework;
@@ -84,6 +85,43 @@ public class TileMap
         }
     }
 
+    public TiledMap LoadLevel(string tmxFilePath)
+    {
+        TiledMap map = new TiledMap();
+        XDocument doc = XDocument.Load(tmxFilePath);
+        XElement root = doc.Root;
+
+        int mapWidth = int.Parse(root.Attribute("width").Value);
+        int mapHeight = int.Parse(root.Attribute("height").Value);
+        int tileWidth = int.Parse(root.Attribute("tilewidth").Value);
+        int tileHeight = int.Parse(root.Attribute("tileheight").Value);
+
+        foreach(XElement layer in root.Elements("layer") )
+        {
+            string name = layer.Attribute("name").Value;
+
+
+
+            XElement dataElement = layer.Element("data");
+
+            String csvContent = dataElement.Value;
+
+            string[] parts = csvContent.Split(new[] { ',', '\n', '\r', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+            int[] gids = new int[tileWidth * tileHeight];
+
+            for(int i=0; i < gids.Length; i++)
+            {
+                gids[i] = int.Parse(parts[i]);
+            }
+
+            map.Layers[name] = new TiledLayer(name,tileWidth,tileHeight,gids);
+           
+        }
+
+        return map;
+
+    }
     public static TileMap ReadFromFile(ContentManager content, string filePath)
     {
 
