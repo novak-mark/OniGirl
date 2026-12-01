@@ -13,6 +13,18 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin Data/Levels/Level0/level0_BgLayer.csv
+/copy:Data/Levels/Level0/level0_BgLayer.csv
+
+#begin Data/Levels/Level0/level0_collisionLayer.csv
+/copy:Data/Levels/Level0/level0_collisionLayer.csv
+
+#begin Data/Levels/Level0/level0_FrontLayer.csv
+/copy:Data/Levels/Level0/level0_FrontLayer.csv
+
+#begin Data/Levels/Level0/level0_MiddleLayer.csv
+/copy:Data/Levels/Level0/level0_MiddleLayer.csv
+
 #begin gameAtlas.png
 /importer:TextureImporter
 /processor:TextureProcessor

@@ -1,15 +1,18 @@
-public class TiledLayer
-{
-    public string Name;
-    public int Width;
-    public int Height;
-    public int[] Gids; // one-dimensional array, index = y * Width + x
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 
-    public TiledLayer(string name, int width, int height, int[] gids)
+public class TileLayer
+{
+   
+    public int columns;
+    public int rows;
+
+    public Dictionary<Vector2, int> tileData;
+
+    public TileLayer(int columns, int rows, Dictionary<Vector2,int> tileData)
     {
-        this.Name = name;
-        this.Width = width;
-        this.Height = height;
-        this.Gids = gids;
+        this.columns = columns;
+        this.rows = rows;
+        this.tileData = tileData;
     }
 }

@@ -43,7 +43,7 @@ public class TileSet
         for(int i=0; i < numberOfTiles; i++)
         {
             int x = (i % columns) * this.tileWidth; 
-            int y = (i / rows)* this.tileHeight;
+            int y = (i / columns)* this.tileHeight;
             
             _tiles[i] = new TextureRegion(tileSetTexture.texture,tileSetTexture.sourceRect.X + x,tileSetTexture.sourceRect.Y + y,
             this.tileWidth,this.tileHeight);

@@ -4,9 +4,11 @@ using System.IO;
 using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using System.Data;
 
 public class TileMap
 {
@@ -58,6 +60,8 @@ public class TileMap
         return tileSet.getTile(tiles[index]);
     }
 
+  
+
     public void Draw(SpriteBatch spriteBatch)
     {
 
@@ -69,9 +73,11 @@ public class TileMap
             int x = i % columns;
             int y = i / columns;
 
-            Vector2 position = new Vector2((x * tileWidth), (y * tileHeight) + 850);
+            Vector2 position = new Vector2((x * tileWidth), (y * tileHeight));
 
-            tileTextureRegion.Draw(
+            if(tileSetIndex != 0)
+            {
+                tileTextureRegion.Draw(
                 spriteBatch,
                 position,
                 Color.White,
@@ -80,48 +86,103 @@ public class TileMap
                 scale,
                 SpriteEffects.None,
                 1.0f
-            );
+                );
 
+            }
         }
     }
 
-    public TiledMap LoadLevel(string tmxFilePath)
+    public static TileLayer LoadCSV(string pathToLayer)
     {
-        TiledMap map = new TiledMap();
-        XDocument doc = XDocument.Load(tmxFilePath);
-        XElement root = doc.Root;
 
-        int mapWidth = int.Parse(root.Attribute("width").Value);
-        int mapHeight = int.Parse(root.Attribute("height").Value);
-        int tileWidth = int.Parse(root.Attribute("tilewidth").Value);
-        int tileHeight = int.Parse(root.Attribute("tileheight").Value);
+        Dictionary<Vector2, int> result = new Dictionary<Vector2, int>();
+        int rows = 0;
+        int columns = 0;
+        StreamReader read = new StreamReader(pathToLayer);
 
-        foreach(XElement layer in root.Elements("layer") )
+        string line = read.ReadLine();
+        int y = 0;
+        while (line != null)
         {
-            string name = layer.Attribute("name").Value;
+            String[] parts = line.Split(",");
 
-
-
-            XElement dataElement = layer.Element("data");
-
-            String csvContent = dataElement.Value;
-
-            string[] parts = csvContent.Split(new[] { ',', '\n', '\r', ' ' }, StringSplitOptions.RemoveEmptyEntries);
-
-            int[] gids = new int[tileWidth * tileHeight];
-
-            for(int i=0; i < gids.Length; i++)
+            if(parts.Length > columns)
             {
-                gids[i] = int.Parse(parts[i]);
+                columns = parts.Length;    
+            }
+            
+
+            for (int x = 0; x < parts.Length; x++)
+            {
+                int numb = Int32.Parse(parts[x]);
+                if (numb > -1)
+                {
+                    result[new Vector2(x, y)] = numb;
+                }
+                
+
+            }
+            rows++;
+            y++;
+            line = read.ReadLine();
+        }
+
+        TileLayer tileLayer = new TileLayer(columns,rows,result);
+        read.Close();
+
+        return tileLayer;
+    }
+
+
+    public static TileMap CreateFromCSV(ContentManager content, string filePath,TileLayer tileLayer)
+    {
+        //need to create tileSet first
+         using (Stream stream = TitleContainer.OpenStream(filePath))
+        {
+            using (XmlReader reader = XmlReader.Create(stream))
+            {
+                XDocument doc = XDocument.Load(reader);
+                XElement root = doc.Root;
+
+                string tileSetPath = root.Element("Tileset").Value;
+
+                int tileWidht = int.Parse(root.Element("Tileset").Attribute("tileWidth")?.Value);
+
+                int tileHeight = int.Parse(root.Element("Tileset").Attribute("tileHeight")?.Value);
+
+                int sourceX = int.Parse(root.Element("Region").Attribute("x")?.Value);
+                int sourceY = int.Parse(root.Element("Region").Attribute("y")?.Value);
+                int sourceWidth = int.Parse(root.Element("Region").Attribute("width")?.Value);
+                int sourceHeight = int.Parse(root.Element("Region").Attribute("height")?.Value);
+
+                Texture2D tileSetTexture = content.Load<Texture2D>(tileSetPath);
+
+                TextureRegion tileSetRegion = new TextureRegion(tileSetTexture,sourceX,sourceY,sourceWidth,sourceHeight);
+
+                TileSet tileSet = new TileSet(tileSetRegion,tileWidht,tileHeight);
+
+             
+
+
+                TileMap map = new TileMap(tileSet,tileLayer.columns,tileLayer.rows);
+
+                foreach (var kvp in tileLayer.tileData)
+                {
+                    int x = (int)kvp.Key.X;
+                    int y = (int)kvp.Key.Y;
+                    map.SetTile(x, y, kvp.Value);
+                }
+
+                return map;
             }
 
-            map.Layers[name] = new TiledLayer(name,tileWidth,tileHeight,gids);
-           
+        
         }
-
-        return map;
-
+        
     }
+
+
+    /*
     public static TileMap ReadFromFile(ContentManager content, string filePath)
     {
 
@@ -173,5 +234,6 @@ public class TileMap
             }
         }
     }
+    */
 
 }

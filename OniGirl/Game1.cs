@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -52,7 +53,13 @@ public class Game1 : Game
 
     private TextureRegion _healthHalf;
 
-    private TileMap _tileMap;
+    private TileMap _tileBg;
+
+    private TileMap _tileFg;
+
+    private TileMap _tileMg;
+
+    private TileMap _tileCollisions;
 
     private TileSet _tileSet;
 
@@ -60,8 +67,13 @@ public class Game1 : Game
 
     private int _impDirection;
 
+    private Camera2D _camera;
+
 
     private CollisionController _collisionController;
+
+    
+
 
     
 
@@ -80,6 +92,9 @@ public class Game1 : Game
         _graphics.PreferredBackBufferWidth = 1920;
         _graphics.PreferredBackBufferHeight = 1080;
         _graphics.ApplyChanges();
+        
+        
+        _camera = new Camera2D(GraphicsDevice.Viewport.Width,GraphicsDevice.Viewport.Height);
 
         base.Initialize();
     }
@@ -89,8 +104,8 @@ public class Game1 : Game
         _spriteBatch = new SpriteBatch(GraphicsDevice);
 
         // TODO: use this.Content to load your game content here
-        _screenHeight = _graphics.PreferredBackBufferHeight;
-        _screenWidth = _graphics.PreferredBackBufferWidth;
+        _screenHeight = GraphicsDevice.Viewport.Width;
+        _screenWidth = GraphicsDevice.Viewport.Height;
         _backgroundFrontLayer = Content.Load<Texture2D>("Images/Background/front layer");
         _backgroundMiddleLayer = Content.Load<Texture2D>("Images/Background/middle layer");
         _backgroundBackLayer = Content.Load<Texture2D>("Images/Background/back layer");
@@ -101,13 +116,24 @@ public class Game1 : Game
 
         playerAtlas = TextureAtlas.ReadFromFile(Content, "Content/playeratlas.xml");
         gameAtlas = TextureAtlas.ReadFromFile(Content,"Content/gameAtlas.xml");
-        _tileMap = TileMap.ReadFromFile(Content,"Content/tilemap.xml");
-        _tileMap.scale = new Vector2(3.0f,3.0f);
+        
+        //load tileData:
+
+        TileLayer fg = TileMap.LoadCSV("Content/Data/Levels/Level0/level0_FrontLayer.csv");
+        TileLayer bg = TileMap.LoadCSV("Content/Data/Levels/Level0/level0_BgLayer.csv");
+        TileLayer mg = TileMap.LoadCSV("Content/Data/Levels/Level0/level0_MiddleLayer.csv");
+        TileLayer collisionLayer = TileMap.LoadCSV("Content/Data/Levels/Level0/level0_collisionLayer.csv");
+        
+        _tileMg = TileMap.CreateFromCSV(Content,"Content/tilemap.xml",mg);
+        _tileFg = TileMap.CreateFromCSV(Content,"Content/tilemap.xml",fg);
+        _tileBg = TileMap.CreateFromCSV(Content,"Content/tilemap.xml",bg);
+
+        //_tileMap.scale = new Vector2(3.0f,3.0f);
 
 
         
 
-        _oniGirl = new Player(playerAtlas,6,new Vector2(500,750));
+        _oniGirl = new Player(playerAtlas,6,new Vector2(500,1190));
 
         _fireball = new Projectile(gameAtlas,new Vector2(1500,720));
 
@@ -249,7 +275,7 @@ public class Game1 : Game
         _oniGirl.position.Y += _oniGirl.velocity.Y;
 
        
-
+        _camera.Follow(_oniGirl.position);
        
 
 
@@ -274,7 +300,7 @@ public class Game1 : Game
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
         // TODO: Add your drawing code here
-        _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        _spriteBatch.Begin(transformMatrix: _camera.GetTransformation(),samplerState: SamplerState.PointClamp);
 
         _spriteBatch.Draw(_backgroundLayer,      new Rectangle(0,0,_screenWidth,_screenHeight),Color.White);
         _spriteBatch.Draw(_backgroundBackLayer,  new Rectangle(0,0,_screenWidth,_screenHeight),Color.White);
@@ -293,7 +319,9 @@ public class Game1 : Game
         }
         
         
-        _tileMap.Draw(_spriteBatch);
+        _tileFg.Draw(_spriteBatch);
+        _tileMg.Draw(_spriteBatch);
+        _tileBg.Draw(_spriteBatch);
 
         
          _spriteBatch.Draw
