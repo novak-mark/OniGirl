@@ -23,7 +23,7 @@ public class PlayerJumpFall : PlayerState
 
         _jumpFallAnimation  = player.playerAtlas.CreateAnimatedSprite("playerjumpfall");
 
-        _jumpFallAnimation.Scale = new Vector2(2.0f,2.0f);
+        _jumpFallAnimation.Scale = new Vector2(1.0f,1.0f);
 
          _jumpFallAnimation.Origin = new Vector2(
             _jumpFallAnimation.sourceRegion.textureWidth  / 2f,

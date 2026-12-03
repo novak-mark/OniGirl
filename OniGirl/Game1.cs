@@ -72,7 +72,7 @@ public class Game1 : Game
 
     private CollisionController _collisionController;
 
-    
+    private ScrollingBackground _test;
 
 
     
@@ -111,6 +111,10 @@ public class Game1 : Game
         _backgroundBackLayer = Content.Load<Texture2D>("Images/Background/back layer");
         _backgroundLayer = Content.Load<Texture2D>("Images/Background/Background layer");
 
+        _test = new ScrollingBackground();
+
+        _test.Load(GraphicsDevice,Content.Load<Texture2D>("Images/Background/front layer"));
+
 
 
 
@@ -128,7 +132,9 @@ public class Game1 : Game
         _tileFg = TileMap.CreateFromCSV(Content,"Content/tilemap.xml",fg);
         _tileBg = TileMap.CreateFromCSV(Content,"Content/tilemap.xml",bg);
 
-        //_tileMap.scale = new Vector2(3.0f,3.0f);
+        //_tileMg.scale = new Vector2(3.0f,3.0f);
+        //_tileFg.scale = new Vector2(3.0f,3.0f);
+        //_tileBg.scale = new Vector2(3.0f,3.0f);
 
 
         
@@ -168,7 +174,8 @@ public class Game1 : Game
     {
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
-
+        float elapsed = (float) gameTime.ElapsedGameTime.TotalSeconds;
+        _test.Update(elapsed * 100);
        
         Rectangle screenBounds = new Rectangle(
             0,
@@ -301,12 +308,16 @@ public class Game1 : Game
 
         // TODO: Add your drawing code here
         _spriteBatch.Begin(transformMatrix: _camera.GetTransformation(),samplerState: SamplerState.PointClamp);
-
+        
         _spriteBatch.Draw(_backgroundLayer,      new Rectangle(0,0,_screenWidth,_screenHeight),Color.White);
         _spriteBatch.Draw(_backgroundBackLayer,  new Rectangle(0,0,_screenWidth,_screenHeight),Color.White);
-        _spriteBatch.Draw(_backgroundMiddleLayer,new Rectangle(0,0,_screenWidth,_screenHeight),Color.White);
-        _spriteBatch.Draw(_backgroundFrontLayer, new Rectangle(0,0,_screenWidth,_screenHeight),Color.White);
+       _spriteBatch.Draw(_backgroundMiddleLayer,new Rectangle(0,0,_screenWidth,_screenHeight),Color.White);
+       _spriteBatch.Draw(_backgroundFrontLayer, new Rectangle(0,0,_screenWidth,_screenHeight),Color.White);
+        
 
+        _test.Draw(_spriteBatch,Color.White);
+
+        
 
         if(_oniGirl.currentState is PlayerAttack attack && attack._attackBounds is Rectangle bounds)
         {
@@ -319,9 +330,9 @@ public class Game1 : Game
         }
         
         
-        _tileFg.Draw(_spriteBatch);
-        _tileMg.Draw(_spriteBatch);
-        _tileBg.Draw(_spriteBatch);
+       // _tileFg.Draw(_spriteBatch);
+       // _tileMg.Draw(_spriteBatch);
+       // _tileBg.Draw(_spriteBatch);
 
         
          _spriteBatch.Draw

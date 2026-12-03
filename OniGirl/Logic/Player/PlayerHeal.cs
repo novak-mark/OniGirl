@@ -23,7 +23,7 @@ public class PlayerHeal : PlayerState
 
         _healAnimation  = player.playerAtlas.CreateAnimatedSprite("playerheal");
 
-        _healAnimation.Scale = new Vector2(2.0f,2.0f);
+        _healAnimation.Scale = new Vector2(1.0f,1.0f);
 
          _healAnimation.Origin = new Vector2(
             _healAnimation.sourceRegion.textureWidth  / 2f,

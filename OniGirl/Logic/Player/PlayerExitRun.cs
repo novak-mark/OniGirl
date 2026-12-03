@@ -29,7 +29,7 @@ public class PlayerExitRun : PlayerState
 
     
         _runStop = player.playerAtlas.CreateAnimatedSprite("playerrunexit");
-        _runStop.Scale = new Vector2(2.0f,2.0f);
+        _runStop.Scale = new Vector2(1.0f,1.0f);
 
         _runStop.Origin = new Vector2(
             _runStop.sourceRegion.textureWidth  / 2f,

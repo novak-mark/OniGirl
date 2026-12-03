@@ -22,7 +22,7 @@ public class PlayerIdle : PlayerState
             _idleAnimation.sourceRegion.textureHeight / 2f
         );
 
-        _idleAnimation.Scale = new Vector2(2.0f,2.0f);
+        _idleAnimation.Scale = new Vector2(1.0f,1.0f);
 
              
     }

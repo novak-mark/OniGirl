@@ -29,7 +29,7 @@ public class PlayerAttack : PlayerState
 
         _attackAnimation  = player.playerAtlas.CreateAnimatedSprite("playerattack");
 
-         _attackAnimation.Scale = new Vector2(2.0f,2.0f);
+         _attackAnimation.Scale = new Vector2(1.0f,1.0f);
 
 
         _attackAnimation.Origin = new Vector2(
