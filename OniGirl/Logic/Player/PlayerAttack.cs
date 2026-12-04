@@ -7,6 +7,7 @@ public class PlayerAttack : PlayerState
 {
    
     private AnimatedSprite _attackAnimation;
+    
 
     public Rectangle? _attackBounds;
 
@@ -16,7 +17,7 @@ public class PlayerAttack : PlayerState
     public override AnimatedSprite playerAnimation => _attackAnimation;
 
    
-    public float Rotation, Scale, Depth;
+    public float Rotation,Depth;
 
     public Vector2 Origin;
 
@@ -29,7 +30,7 @@ public class PlayerAttack : PlayerState
 
         _attackAnimation  = player.playerAtlas.CreateAnimatedSprite("playerattack");
 
-         _attackAnimation.Scale = new Vector2(1.0f,1.0f);
+        _attackAnimation.Scale = new Vector2(player.ScaleFactor,player.ScaleFactor);
 
 
         _attackAnimation.Origin = new Vector2(

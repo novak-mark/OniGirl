@@ -22,7 +22,7 @@ public class PlayerIdle : PlayerState
             _idleAnimation.sourceRegion.textureHeight / 2f
         );
 
-        _idleAnimation.Scale = new Vector2(1.0f,1.0f);
+        _idleAnimation.Scale = new Vector2(player.ScaleFactor,player.ScaleFactor);
 
              
     }
@@ -37,6 +37,11 @@ public class PlayerIdle : PlayerState
         
         player.velocity.Y = 0;
 
+        if(player.isOnGround == false)
+        {
+            player.SwitchState(player.fallJumpState);
+
+        }
         
         _idleAnimation.Update(gameTime);
         

@@ -23,7 +23,8 @@ public class PlayerJumpExit : PlayerState
 
         _exitJumpAnimation  = player.playerAtlas.CreateAnimatedSprite("playerjumpexit");
 
-        _exitJumpAnimation.Scale = new Vector2(1.0f,1.0f);
+        _exitJumpAnimation.Scale = new Vector2(player.ScaleFactor,player.ScaleFactor);
+
 
         _exitJumpAnimation.Origin = new Vector2(
             _exitJumpAnimation.sourceRegion.textureWidth  / 2f,
@@ -37,6 +38,8 @@ public class PlayerJumpExit : PlayerState
         Console.WriteLine("exit jump State");
         
         player.isOnGround = true;
+
+        
         
 
     }

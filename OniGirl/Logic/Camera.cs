@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 public class Camera2D
 {
     public Vector2 Position;
-    public float Zoom = 1.0f;
+    public float Zoom = 1.25f;
     public float Rotation = 0f;
     
     // Viewport size (screen width/height)

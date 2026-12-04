@@ -28,7 +28,7 @@ public class PlayerHit : PlayerState
             _hitAnimation.sourceRegion.textureHeight / 2f
         );
 
-        _hitAnimation.Scale = new Vector2(1.0f,1.0f);
+        _hitAnimation.Scale = new Vector2(player.ScaleFactor,player.ScaleFactor);
 
              
     }

@@ -28,7 +28,7 @@ public class PlayerCrouch : PlayerState
             _crouchAnimation.sourceRegion.textureHeight / 2f
         );
 
-        _crouchAnimation.Scale = new Vector2(1.0f,1.0f);
+        _crouchAnimation.Scale = new Vector2(player.ScaleFactor,player.ScaleFactor);
 
              
     }

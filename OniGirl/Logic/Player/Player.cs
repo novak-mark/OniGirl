@@ -13,9 +13,13 @@ public class Player
     private KeyboardState _previousKeyboard;
     public Vector2 velocity;
 
-    public float SPEED = 2.5f;
+    public Rectangle collisionBox;
 
-    public float JUMP = 8f;
+    public float SPEED = 2f;
+
+    public float JUMP = 4f;
+
+    public float GRAVITY = 10f;
 
     public float groundY;
 
@@ -59,9 +63,13 @@ public class Player
 
     public SpriteEffects playerEffect;
 
+     public float ScaleFactor {get; set;}
+
+     private float gravity = 0.5f;
+
     
 
-    public Player(TextureAtlas playerAtlas,int HP, Vector2 startPosition)
+    public Player(TextureAtlas playerAtlas,int HP, Vector2 startPosition, float scaleFactor)
     {
         this.playerAtlas = playerAtlas;
         this._maxHP = HP;
@@ -69,8 +77,11 @@ public class Player
 
         this.groundY = startPosition.Y;
 
-        this.width = 64;
-        this.height = 64;
+        
+
+        this.ScaleFactor = scaleFactor;
+
+        this.collisionBox = new Rectangle((int)startPosition.X,(int)startPosition.Y,64,64);
 
 
         currentHP = _maxHP;
@@ -93,6 +104,9 @@ public class Player
         hitState = new PlayerHit(this);
         
         currentState = idleState;
+
+        this.width = (int)currentState.playerAnimation.Width;
+        this.height = (int)currentState.playerAnimation.Height;
 
         
     }
@@ -117,9 +131,20 @@ public class Player
     }
     public void Update(GameTime gameTime)
     {
+        
+        
+       collisionBox.X = (int) (position.X - (width / 2f));
+       collisionBox.Y = (int) (position.Y - (height / 2f));
+        
         currentState.Update(gameTime);
 
+        
+        
+        
+
        
+        
+
     }
 
     public void Draw(SpriteBatch batch)

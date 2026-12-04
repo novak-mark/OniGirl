@@ -23,7 +23,7 @@ public class PlayerJumpStart : PlayerState
 
         _startJumpAnimation  = player.playerAtlas.CreateAnimatedSprite("playerjumpstart");
 
-        _startJumpAnimation.Scale = new Vector2(1.0f,1.0f);
+        _startJumpAnimation.Scale = new Vector2(player.ScaleFactor,player.ScaleFactor);
 
          _startJumpAnimation.Origin = new Vector2(
             _startJumpAnimation.sourceRegion.textureWidth  / 2f,

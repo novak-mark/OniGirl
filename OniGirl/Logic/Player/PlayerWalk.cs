@@ -25,7 +25,7 @@ public class PlayerWalk : PlayerState
 
         _walkAnimation = player.playerAtlas.CreateAnimatedSprite("playerwalk");
 
-        _walkAnimation.Scale = new Vector2(2.0f,2.0f);
+        _walkAnimation.Scale = new Vector2(player.ScaleFactor,player.ScaleFactor);
 
          _walkAnimation.Origin = new Vector2(
             _walkAnimation.sourceRegion.textureWidth  / 2f,

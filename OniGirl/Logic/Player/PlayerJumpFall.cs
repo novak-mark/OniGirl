@@ -9,21 +9,21 @@ public class PlayerJumpFall : PlayerState
     private AnimatedSprite _jumpFallAnimation;
     public override AnimatedSprite playerAnimation => _jumpFallAnimation;
 
-   private float gravity = 0.5f;
+    
 
 
     public float Rotation, Scale, Depth;
 
     public Vector2 Origin;
 
-
+    private float gravity = 0.5f;
     public PlayerJumpFall(Player player) : base(player)
     {
       
 
         _jumpFallAnimation  = player.playerAtlas.CreateAnimatedSprite("playerjumpfall");
 
-        _jumpFallAnimation.Scale = new Vector2(1.0f,1.0f);
+        _jumpFallAnimation.Scale = new Vector2(player.ScaleFactor,player.ScaleFactor);
 
          _jumpFallAnimation.Origin = new Vector2(
             _jumpFallAnimation.sourceRegion.textureWidth  / 2f,
@@ -40,17 +40,16 @@ public class PlayerJumpFall : PlayerState
     public override void Update(GameTime gameTime)
     {
                 
-        Console.WriteLine("player VELOCITY Y: " + player.position.Y);
-        Console.WriteLine("GROUND Y: " + player.groundY);
         if(!player.isOnGround)
         {
-            player.velocity.Y += gravity;
+            player.velocity.Y += gravity * player.SPEED;
 
         }
-        if (player.position.Y >= player.groundY)
+        else if (player.isOnGround)
         {
             player.SwitchState(player.exitJumpState);
         }
+        
 
         _jumpFallAnimation.Update(gameTime);
     }

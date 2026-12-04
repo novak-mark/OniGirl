@@ -30,7 +30,7 @@ public class PlayerRun : PlayerState
         _runAnimation = player.playerAtlas.CreateAnimatedSprite("playerrun");
 
         
-        _runAnimation.Scale = new Vector2(1.0f,1.0f);
+        _runAnimation.Scale = new Vector2(player.ScaleFactor,player.ScaleFactor);
 
          _runAnimation.Origin = new Vector2(
             _runAnimation.sourceRegion.textureWidth  / 2f,

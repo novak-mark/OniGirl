@@ -25,19 +25,6 @@
 #begin Data/Levels/Level0/level0_MiddleLayer.csv
 /copy:Data/Levels/Level0/level0_MiddleLayer.csv
 
-#begin gameAtlas.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.6.0
-/build:gameAtlas.png;Sprites/gameAtlas
-
 #begin gameAtlas.xml
 /copy:gameAtlas.xml
 
@@ -96,6 +83,19 @@
 #begin playeratlas.xml
 /copy:playeratlas.xml
 
+#begin Sprites/gameAtlas_debug.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.6.0
+/build:Sprites/gameAtlas_debug.png
+
 #begin Sprites/Player_spriteAtlas.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -111,4 +111,7 @@
 
 #begin tilemap.xml
 /copy:tilemap.xml
+
+#begin tilemapCollision.xml
+/copy:tilemapCollision.xml
 

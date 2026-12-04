@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TextureAtlas>
-    <Texture>Sprites/gameAtlas</Texture>
+    <Texture>Sprites/gameAtlas_debug</Texture>
     <Regions>
         <Region name="impidle-1" x="1985"    y="128"   width="79"  height="69"/>
         <Region name="impidle-2" x="2064"    y="128"   width="79"  height="69"/>
