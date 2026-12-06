@@ -28,8 +28,6 @@ public class Game1 : Game
     private int _screenWidth;
     private int _screenHeight;
 
-    private float _playerScale;
-
     private Rectangle _playerBounds;
 
     private Rectangle _impBounds;
@@ -51,9 +49,11 @@ public class Game1 : Game
     
     private TextureRegion _playerportrait;
 
-    private TextureRegion _healthHeart;
+    private TextureRegion _fullHeart;
 
-    private TextureRegion _healthHalf;
+    private TextureRegion _halfHeart;
+
+    private TextureRegion _emptyHeart;
 
     private TileMap _tileBg;
 
@@ -74,6 +74,21 @@ public class Game1 : Game
 
     private CollisionController _collisionController;
 
+    private List<Projectile> _projectiles = new();
+
+
+    //constants
+
+    private const int MAX_HEALTH = 6; 
+
+    private Vector2 START_POSITION = new Vector2(800,1210);
+    private Vector2 IMP_POSITION = new Vector2(1700,1260);
+
+    private Vector2 PROJECTILE_START = new Vector2(1700,1260);
+
+    private float PLAYER_SCALE = 1.3f;
+    private float ENEMY_SCALE = 1.3f;
+    
 
     
 
@@ -93,8 +108,6 @@ public class Game1 : Game
         
         
         _camera = new Camera2D(GraphicsDevice.Viewport.Width,GraphicsDevice.Viewport.Height);
-
-        _playerScale = 1.3f;
 
         base.Initialize();
     }
@@ -138,9 +151,9 @@ public class Game1 : Game
 
         
 
-        _oniGirl = new Player(playerAtlas,6,new Vector2(500,1220),_playerScale);
+        _oniGirl = new Player(playerAtlas,MAX_HEALTH,START_POSITION,PLAYER_SCALE);
 
-        _fireball = new Projectile(gameAtlas,new Vector2(1500,720));
+        
 
       
 
@@ -148,12 +161,13 @@ public class Game1 : Game
         _collisionController = new CollisionController();
 
         _playerportrait = playerAtlas.GetTextureRegion("portrait");
-        _healthHeart = gameAtlas.GetTextureRegion("heart");
-        _healthHalf = gameAtlas.GetTextureRegion("hearthalf");
+        _fullHeart = gameAtlas.GetTextureRegion("heart");
+        _halfHeart = gameAtlas.GetTextureRegion("hearthalf");
+        _emptyHeart = gameAtlas.GetTextureRegion("heartempty");
 
         
 
-        _imp = new Imp(gameAtlas, new Vector2(1500,700),20);
+        _imp = new Imp(gameAtlas,IMP_POSITION,20,ENEMY_SCALE,_oniGirl,_projectiles);
         _impDirection = 1;
 
         _playerHit = false;
@@ -192,55 +206,45 @@ public class Game1 : Game
         */
 
         
+        if(_imp != null)
+        {
+            _impBounds = new Rectangle
+            (
+               (int)(_imp.position.X - (_imp.width / 2f)),
+               (int)(_imp.position.Y - (_imp.height / 2f)),
+               (int)_imp.width,
+               (int)_imp.height
+            );
 
-         _impBounds = new Rectangle(
-            (int)(_imp.position.X - (_imp.width / 2f)),
-            (int)(_imp.position.Y - (_imp.height / 2f)),
-            (int)_imp.width,
-            (int)_imp.height
-        );
+            _enemyBoundingBox = new Rectangle
+            (
+                (int)(_imp.position.X - (_imp.width / 2f)),
+                (int)(_imp.position.Y - (_imp.height / 2f)),
+                _imp.width,
+                _imp.height
+            );
+        }
 
-        
 
-        _enemyBoundingBox = new Rectangle(
-            (int)(_imp.position.X - (_imp.width / 2f)),
-            (int)(_imp.position.Y - (_imp.height / 2f)),
-            _imp.width,
-            _imp.height
-        );
 
+
+        for (int i = _projectiles.Count - 1; i >= 0; i--)
+        {
+            _projectiles[i].Update(gameTime);
+
+            bool offScreen = _projectiles[i].position.X < 0
+                          || _projectiles[i].position.X > GraphicsDevice.Viewport.Width;
+
+            if (_projectiles[i].IsExpired || offScreen)
+                _projectiles.RemoveAt(i);
+        }
 
 
 
         _oniGirl.HandleInput();
 
         
-        if(_collisionController.ScreenBounds(screenBounds,_impBounds))
-        {
-           
-            if(_impBounds.Left < screenBounds.Left)
-            {
-                _imp.position.X = screenBounds.Left + (_imp.width / 2f);
-                _impDirection = 1;
-                _imp.direction = 1;
-
-            }
-            else
-            {
-                _imp.position.X = screenBounds.Right - (_imp.width / 2f);
-                _impDirection = -1;
-                _imp.direction = 0;
-
-            }
-
-            _impBounds = new Rectangle(
-            (int)(_imp.position.X - (_imp.width / 2f)),
-            (int)(_imp.position.Y - (_imp.height / 2f)),
-            (int)_imp.width,
-            (int)_imp.height
-            );
-
-        }
+        
         
 
         if(_collisionController.DetectCollision(_oniGirl.collisionBox,_fireball))
@@ -253,83 +257,102 @@ public class Game1 : Game
         if(_oniGirl.currentState is PlayerAttack attack && attack._attackBounds is Rectangle rect 
         &&_collisionController.DetectAttackCollision(rect,_enemyBoundingBox))
         {
-            
-            _imp.SwitchState(_imp.hitState);
-            _imp.TakeDmg(2);
+            if(_imp != null)
+            {
+                _imp.SwitchState(_imp.hitState);
+                _imp.TakeDmg(2);
+            }
+
+        }
+        if(_imp != null &&_imp.is_dead)
+        {
+            _imp.SwitchState(_imp.deathState);
+            _imp = null;
         }
 
         
 
-        _oniGirl.Update(gameTime);
-         
-        
-        
-        _oniGirl.position.X += _oniGirl.velocity.X;
-        _oniGirl.position.Y += _oniGirl.velocity.Y;
-        
+        //apply gravity
+        _oniGirl.velocity.Y += 0.5f;
         //cap the falling speed
         if(_oniGirl.velocity.Y > 5f)
         {
             _oniGirl.velocity.Y = 5f;
         }
+    
+         
         
-       
-        (var isCollision,_playerBounds) = _collisionController.CheckCollision(_oniGirl.collisionBox
-        ,_oniGirl.velocity,_tileCollisions);
+        
+        _oniGirl.position.X += _oniGirl.velocity.X;
+        _oniGirl.position.Y += _oniGirl.velocity.Y;
 
-        
-        
-        
-         //collision type is based on the player side, so right mean we collided with the left tile
+        CollisionType collisions= _collisionController.CheckCollision(_oniGirl,_tileCollisions);
 
-         //Player left side hit right side of tile (player velocity is negative so we add the width)
-        if(isCollision.Left)
+        if(collisions.Bottom)
         {
-            Console.WriteLine("left collision");
-            float tileRight = (float)MathF.Floor(_oniGirl.collisionBox.Left / _tileCollisions.tileWidth) * _tileCollisions.tileWidth;
-            _oniGirl.position.X = tileRight + (_oniGirl.collisionBox.Width / 2f);
-        }
-        //Player right side hits left side of tile (player velocity is positive so we minus the width)
-        if(isCollision.Right)
-        {
-            
-            float tileLeft = (float)MathF.Floor(_oniGirl.collisionBox.Right / _tileCollisions.tileWidth) * _tileCollisions.tileWidth;
-            _oniGirl.position.X = tileLeft - (_oniGirl.collisionBox.Width / 2f);
-        }
-        if(isCollision.Top)
-        {
-            float tileBottom = (float)MathF.Floor(_oniGirl.collisionBox.Top / _tileCollisions.tileWidth) * _tileCollisions.tileWidth;
-            _oniGirl.position.Y = tileBottom + (_oniGirl.collisionBox.Width / 2f);
-            _oniGirl.velocity.Y *= -1;
-        }
-        if(isCollision.Bottom)
-        {
-            Console.WriteLine("bottom collision");
-            float tileTop = (float)MathF.Floor(_oniGirl.collisionBox.Bottom / _tileCollisions.tileWidth) * _tileCollisions.tileWidth;
             _oniGirl.velocity.Y = 0;
-            _oniGirl.position.Y = tileTop - (_oniGirl.collisionBox.Width / 2f);
-            _oniGirl.isOnGround = true;
         }
+
+       
+    
+        _oniGirl.Update(gameTime);
+
+        
+
         
         _camera.Follow(_oniGirl.position);
        
 
-
-        
-
-        _imp.Update(gameTime);
-
-        _imp.position.X += _imp.SPEED * _impDirection;
-
-        if(_fireball != null)
+        if(_imp != null)
         {
-            _fireball.Update(gameTime);
+            _imp.Update(gameTime);
         }
 
 
-       
+        for (int i = _projectiles.Count - 1; i >= 0; i--)
+        {
+            if (_projectiles[i].projectileBounds.Intersects(_oniGirl.collisionBox)) // adapt
+            {
+                _oniGirl.TakeDMG(1);
+                _projectiles.RemoveAt(i);
+            }
+        }
+
+
+
         base.Update(gameTime);
     }
+
+    public void DrawHealthBar(SpriteBatch spriteBatch)
+    {
+        const int heartSpacing = 60;
+        const float scale = 2f;
+
+        int numHearts = MAX_HEALTH / 2;
+
+        for (int i = 0; i < numHearts; i++)
+        {
+            int heartValue = _oniGirl.currentHP - (i * 2);
+
+            TextureRegion tex;
+            if (heartValue >= 2) tex = _fullHeart;
+            else if (heartValue == 1) tex = _halfHeart;
+            else tex = _emptyHeart;
+
+            tex.Draw(
+                spriteBatch,
+                new Vector2(GraphicsDevice.Viewport.X + (i * heartSpacing), GraphicsDevice.Viewport.Y),
+                Color.White,
+                0.0f,
+                Vector2.Zero,
+                new Vector2(scale, scale),
+                SpriteEffects.None,
+                0.0f
+            );
+        }
+    }
+
+
 
     protected override void Draw(GameTime gameTime)
     {
@@ -338,24 +361,33 @@ public class Game1 : Game
 
        _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
+
+
        
+
+
+        //background
        _spriteBatch.Draw(_backgroundLayer,      new Rectangle(0,0,GraphicsDevice.Viewport.Width,GraphicsDevice.Viewport.Height),Color.White);
        _spriteBatch.Draw(_backgroundBackLayer,  new Rectangle(0,0,GraphicsDevice.Viewport.Width,GraphicsDevice.Viewport.Height),Color.White);
        _spriteBatch.Draw(_backgroundMiddleLayer, new Rectangle(0,0,GraphicsDevice.Viewport.Width,GraphicsDevice.Viewport.Height),Color.White);
        _spriteBatch.Draw(_backgroundFrontLayer,  new Rectangle(0,0,GraphicsDevice.Viewport.Width,GraphicsDevice.Viewport.Height),Color.White);
+      
 
+        
+      
+    
         _spriteBatch.End();
         
 
         // TODO: Add your drawing code here
         _spriteBatch.Begin(transformMatrix: _camera.GetTransformation(),samplerState: SamplerState.PointClamp);
         
-       
-        
+        _tileCollisions.Draw(_spriteBatch);
 
+       _tileFg.Draw(_spriteBatch);
+       _tileMg.Draw(_spriteBatch);
+       _tileBg.Draw(_spriteBatch);
         
-        
-
         if(_oniGirl.currentState is PlayerAttack attack && attack._attackBounds is Rectangle bounds)
         {
             _spriteBatch.Draw
@@ -366,13 +398,9 @@ public class Game1 : Game
             );
         }
         
-       _tileCollisions.Draw(_spriteBatch);
-
-       _tileFg.Draw(_spriteBatch);
-       _tileMg.Draw(_spriteBatch);
-       _tileBg.Draw(_spriteBatch);
-
        
+
+        foreach (var p in _projectiles) p.Draw(_spriteBatch);
 
         
          _spriteBatch.Draw
@@ -384,11 +412,27 @@ public class Game1 : Game
         
         _oniGirl.Draw(_spriteBatch);
 
-        
+        if(_imp != null)
+        {
+            _imp.Draw(_spriteBatch);
+        }
+
+        if(_fireball != null)
+        {
+            _fireball.Draw(_spriteBatch);                
+        }
+
+        _spriteBatch.End();
+
+
+        _spriteBatch.Begin();
+        //UI
+        DrawHealthBar(_spriteBatch);
+
         _playerportrait.Draw
         (
             _spriteBatch,
-            new Vector2(0,900),
+            new Vector2(GraphicsDevice.Viewport.X + 10, GraphicsDevice.Viewport.Y + 60),
             Color.White,
             0.0f,
             Vector2.Zero,
@@ -397,37 +441,8 @@ public class Game1 : Game
             0.0f    
         );
 
-        TextureRegion currentHeartTexture = _playerHit ? _healthHalf : _healthHeart;
-
-
-        currentHeartTexture.Draw
-        (
-            _spriteBatch,
-            new Vector2(200,75),
-            Color.White,
-            0.0f,
-            Vector2.Zero,
-            new Vector2(2f,2f),
-            SpriteEffects.None,
-            0.0f    
-        );
-
-     
-
-    
-
-        _imp.Draw(_spriteBatch);
-
-        if(_fireball != null)
-        {
-            _fireball.Draw(_spriteBatch);                
-        }
-
-        
-
-       
-
         _spriteBatch.End();
+
         base.Draw(gameTime);
     }
 }

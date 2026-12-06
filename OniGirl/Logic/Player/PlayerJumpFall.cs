@@ -16,7 +16,6 @@ public class PlayerJumpFall : PlayerState
 
     public Vector2 Origin;
 
-    private float gravity = 0.5f;
     public PlayerJumpFall(Player player) : base(player)
     {
       
@@ -40,18 +39,18 @@ public class PlayerJumpFall : PlayerState
     public override void Update(GameTime gameTime)
     {
                 
-        if(!player.isOnGround)
+     
+        if (player.velocity.Y > 0)
         {
-            player.velocity.Y += gravity * player.SPEED;
-
+           _jumpFallAnimation.Update(gameTime);
         }
-        else if (player.isOnGround)
+        else
         {
             player.SwitchState(player.exitJumpState);
         }
         
 
-        _jumpFallAnimation.Update(gameTime);
+        
     }
 
     public override void HandleInput(KeyboardState current, KeyboardState previous, MouseState mouse)

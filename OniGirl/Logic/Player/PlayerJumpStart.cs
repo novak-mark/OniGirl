@@ -9,9 +9,6 @@ public class PlayerJumpStart : PlayerState
     private AnimatedSprite _startJumpAnimation;
     public override AnimatedSprite playerAnimation => _startJumpAnimation;
 
-   private float gravity = 0.5f;
-
-
     public float Rotation, Scale, Depth;
 
     public Vector2 Origin;
@@ -36,7 +33,7 @@ public class PlayerJumpStart : PlayerState
     {
         Console.WriteLine("start jump State");
         
-        player.isOnGround = false;
+       
         
         player.velocity.Y = -player.JUMP;
 
@@ -58,7 +55,18 @@ public class PlayerJumpStart : PlayerState
     public override void HandleInput(KeyboardState current, KeyboardState previous, MouseState mouse)
     {
      
+        if (current.IsKeyDown(Keys.D))
+        {
+           player.velocity.X = player.SPEED * 2;
+           player.direction = 1;
+        }
+        else if (current.IsKeyDown(Keys.A))
+        {
         
+          player.velocity.X = -player.SPEED * 2;
+          player.direction = 0;
+
+        }
     }
 
     public override void Draw(SpriteBatch batch,SpriteEffects effects)

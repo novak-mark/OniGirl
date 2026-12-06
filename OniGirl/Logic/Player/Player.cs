@@ -17,13 +17,11 @@ public class Player
 
     public float SPEED = 2f;
 
-    public float JUMP = 4f;
+    public float JUMP = 15f;
 
-    public float GRAVITY = 10f;
+    public float GRAVITY = 0.5f;
 
     public float groundY;
-
-    public Boolean isOnGround = true;
 
     public int currentHP;
 
@@ -63,9 +61,8 @@ public class Player
 
     public SpriteEffects playerEffect;
 
-     public float ScaleFactor {get; set;}
+    public float ScaleFactor {get; set;}
 
-     private float gravity = 0.5f;
 
     
 
@@ -131,19 +128,22 @@ public class Player
     }
     public void Update(GameTime gameTime)
     {
-        
-        
-       collisionBox.X = (int) (position.X - (width / 2f));
-       collisionBox.Y = (int) (position.Y - (height / 2f));
-        
+
+
+        collisionBox.X = (int)(position.X - (width / 2f));
+        collisionBox.Y = (int)(position.Y - (height / 2f));
+
+     
         currentState.Update(gameTime);
 
-        
-        
-        
 
-       
-        
+
+
+
+
+
+
+
 
     }
 

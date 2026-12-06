@@ -28,17 +28,23 @@ public class Projectile
     public int height;
 
     
+    private float _lifeTime;     
+    private const float MAX_LIFE = 4f;
+    public bool IsExpired => _lifeTime <= 0f;
 
     
 
-    public Projectile(TextureAtlas gameAtlas, Vector2 startPosition)
+    public Projectile(TextureAtlas gameAtlas, Vector2 startPosition, int direction)
     {
         this.gameAtlas = gameAtlas;
 
         this.position = startPosition;
 
+        this.direction = direction;
+
         _projectileSprite = gameAtlas.CreateSprite("fireball");
 
+        _lifeTime = MAX_LIFE;
         
 
     }
@@ -47,9 +53,13 @@ public class Projectile
    
     public void Update(GameTime gameTime)
     {
-        this.velocity.X = SPEED;
+        
+        float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
+        _lifeTime -= dt;
+        this.velocity.X = SPEED * direction;
 
-        this.position.X -= velocity.X;
+
+        this.position.X += velocity.X;
         
         projectileBounds = new Circle(
             (int)(position.X + (_projectileSprite.sourceRegion.textureWidth * 0.5f)),
@@ -63,6 +73,7 @@ public class Projectile
 
     public void Draw(SpriteBatch batch)
     {
+        var effects = direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
         _projectileSprite.Draw
         (
             batch,

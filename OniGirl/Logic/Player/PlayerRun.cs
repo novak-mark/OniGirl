@@ -84,6 +84,11 @@ public class PlayerRun : PlayerState
         {
             player.SwitchState(player.exitRunState);
         }
+
+        if(current.IsKeyDown(Keys.Space) && previous.IsKeyUp(Keys.Space))
+        {
+            player.SwitchState(player.startJumpState);
+        }
     }
 
     public override void Draw(SpriteBatch batch,SpriteEffects effects)

@@ -9,9 +9,6 @@ public class PlayerJumpExit : PlayerState
     private AnimatedSprite _exitJumpAnimation;
     public override AnimatedSprite playerAnimation => _exitJumpAnimation;
 
-   private float gravity = 0.5f;
-
-
     public float Rotation, Scale, Depth;
 
     public Vector2 Origin;
@@ -37,17 +34,11 @@ public class PlayerJumpExit : PlayerState
     {
         Console.WriteLine("exit jump State");
         
-        player.isOnGround = true;
-
-        
-        
-
     }
 
     public override void Update(GameTime gameTime)
     {
-        player.velocity.Y = 0;
-
+        
 
         if(_exitJumpAnimation.PlayOnce(gameTime))
         {

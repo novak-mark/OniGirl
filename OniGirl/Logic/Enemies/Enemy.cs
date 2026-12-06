@@ -27,11 +27,15 @@ public abstract class Enemy
 
     public SpriteEffects Effect;
 
+    public bool is_dead;
+
+    public float ScaleFactor {get; set;}
+
   
 
 
 
-    public Enemy(TextureAtlas gameAtlas,Vector2 startPosition, int HP)
+    public Enemy(TextureAtlas gameAtlas,Vector2 startPosition, int HP,float scaleFactor)
     {
         this.gameAtlas = gameAtlas;
         this.position = startPosition;
@@ -39,10 +43,14 @@ public abstract class Enemy
 
         this.currentHP = _maxHP;
 
+        this.ScaleFactor = scaleFactor;
+
         this.direction = 0;
 
         this.width = 64;
         this.height = 64;
+
+        is_dead = false;
         
 
        
@@ -57,7 +65,8 @@ public abstract class Enemy
         currentHP -= DMG;
         if(currentHP <= 0)
         {
-            Console.Write("enemy is dead");
+            
+            is_dead = true;
         }
     }
 

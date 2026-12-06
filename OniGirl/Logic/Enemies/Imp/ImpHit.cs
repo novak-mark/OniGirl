@@ -1,3 +1,4 @@
+namespace OniGirl;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
@@ -22,7 +23,7 @@ public class ImpHit : EnemyState
             _hitAnimation.sourceRegion.textureHeight / 2f
         );
 
-        _hitAnimation.Scale = new Vector2(2.0f,2.0f);
+        _hitAnimation.Scale = new Vector2(enemy.ScaleFactor,enemy.ScaleFactor);
 
              
     }

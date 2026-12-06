@@ -37,11 +37,7 @@ public class PlayerIdle : PlayerState
         
         player.velocity.Y = 0;
 
-        if(player.isOnGround == false)
-        {
-            player.SwitchState(player.fallJumpState);
-
-        }
+       
         
         _idleAnimation.Update(gameTime);
         
@@ -68,7 +64,7 @@ public class PlayerIdle : PlayerState
            player.SwitchState(player.crouchState);
            
         }
-        else if(current.IsKeyDown(Keys.Space) && previous.IsKeyUp(Keys.Space) && player.isOnGround)
+        else if(current.IsKeyDown(Keys.Space) && previous.IsKeyUp(Keys.Space))
         {
             player.SwitchState(player.startJumpState);
         }

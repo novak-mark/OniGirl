@@ -12,6 +12,14 @@
         <Region name="imphit-3" x="1306"    y="384"   width="79"  height="69"/>
         <Region name="imphit-4" x="1385"    y="384"   width="79"  height="69"/>
 
+        <Region name="impdeath-1" x="1774"  y="384"   width="79"  height="69" />
+        <Region name="impdeath-2" x="1843"  y="384"   width="79"  height="69" />
+        <Region name="impdeath-3" x="1922"  y="384"   width="79"  height="69" />
+        <Region name="impdeath-4" x="2001"  y="384"   width="79"  height="69" />
+        <Region name="impdeath-5" x="2080"  y="384"   width="79"  height="69" />
+        <Region name="impdeath-6" x="2159"  y="384"   width="79"  height="69" />
+        <Region name="impdeath-7" x="2238"  y="384"   width="79"  height="69" />
+
         <Region name="fireball"    x="0"    y="384"   width="48"  height="32" />
 
         <Region name="heart"       x="0"    y="576"   width="32"  height="32"/>
@@ -28,11 +36,20 @@
             <Frame region="impidle-3"/>
             <Frame region="impidle-4"/>
         </Animation>
-         <Animation name="imphit" delay="70">
+        <Animation name="imphit" delay="70">
             <Frame region="imphit-1"/>
             <Frame region="imphit-2"/>
             <Frame region="imphit-3"/>
             <Frame region="imphit-4"/>
+        </Animation>
+        <Animation name="impdeath" delay="70">
+            <Frame region="impdeath-1"/>
+            <Frame region="impdeath-2"/>
+            <Frame region="impdeath-3"/>
+            <Frame region="impdeath-4"/>
+            <Frame region="impdeath-5"/>
+            <Frame region="impdeath-6"/>
+            <Frame region="impdeath-7"/>
         </Animation>
     </Animations>
 </TextureAtlas>

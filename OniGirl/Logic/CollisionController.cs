@@ -81,9 +81,9 @@ public class CollisionController
 
 
     //need to split for X axis and Y axis
-    public List<Rectangle> GetIntersectingTilesX(Rectangle bounds,TileMap collisionTileMap)
+    public List<Tile> GetIntersectingTiles(Rectangle bounds,TileMap collisionTileMap)
     {
-        List<Rectangle> hit_tiles = new List<Rectangle>();
+        List<Tile> hit_tiles = new List<Tile>();
 
         for(int i=0; i < collisionTileMap.tiles.Length; i++)
         {   
@@ -100,8 +100,8 @@ public class CollisionController
             {
                 if(AABBCol(bounds,tileBounds))
                 {
-                    
-                    hit_tiles.Add(tileBounds);
+                    Tile tile = new Tile(tileIndex,collisionTileMap.tileWidth,collisionTileMap.tileHeight,tileBounds,position);
+                    hit_tiles.Add(tile);
                 }
             }
 
@@ -111,55 +111,68 @@ public class CollisionController
         return hit_tiles;
     }
 
-    public (CollisionType,Rectangle) CheckCollision(Rectangle obj , Vector2 velocity,TileMap collisionTileMap)
+
+   
+
+    public CollisionType CheckCollision(Player player,TileMap collisionTileMap)
     {
         //store the type of collision
 
         var collisionType = new CollisionType();
 
+        Vector2 velocity = player.velocity;
+
         //check X axis
-        obj.X += (int) velocity.X;
-        List<Rectangle> hitTiles = GetIntersectingTilesX(obj,collisionTileMap);
+        player.collisionBox.X += (int) velocity.X;
+        List<Tile> hitTiles = GetIntersectingTiles(player.collisionBox,collisionTileMap);
 
 
 
         foreach(var tile in hitTiles)
         {
-
             if(velocity.X > 0)
             {
-                obj.X = tile.Left - obj.Width;
+                player.position.X = tile.rect.Left - (player.collisionBox.Width / 2f);
                 collisionType.Right = true;
             }
             else if (velocity.X < 0)
             {
-                obj.X = tile.Right;
+                player.position.X = tile.rect.Right + (player.collisionBox.Width / 2f);
                 collisionType.Left = true;
             }
         }
+        player.collisionBox.X = (int)(player.position.X - (player.width / 2f));
+        player.collisionBox.Y = (int)(player.position.Y - (player.height / 2f));
 
         //now check y axis
-        obj.Y += (int) velocity.Y;
+        player.collisionBox.Y += (int) velocity.Y;
 
-        hitTiles = GetIntersectingTilesX(obj,collisionTileMap);
+        hitTiles = GetIntersectingTiles(player.collisionBox,collisionTileMap);
 
         foreach(var tile in hitTiles)
         {
-
-            if(velocity.Y > 0)
+            if(tile.tileID == 2)
             {
-                obj.Y = tile.Top;
-                collisionType.Bottom = true;
+                Console.WriteLine("hit spike");
+                player.TakeDMG(1);
+                break;
             }
-            else if (velocity.Y < 0)
-            {
-                obj.Y = tile.Bottom - obj.Width;
-                collisionType.Top = true;
-            }
+            //wall detection
+            else
+                if (velocity.Y > 0)
+                {
+                    player.position.Y = tile.rect.Top - (player.height / 2f);
+                    collisionType.Bottom = true;
+                }
+                else if (velocity.Y < 0)
+                {
+                    player.position.Y = tile.rect.Bottom + (player.height / 2f);
+                    collisionType.Top = true;
+                }
         }
 
 
-        return (collisionType,obj);
+        return collisionType;
     }
 
 

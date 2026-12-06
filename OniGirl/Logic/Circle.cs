@@ -60,6 +60,19 @@ public readonly struct Circle : IEquatable<Circle>
        return distanceSqaured < radiiSquared;
 
     }
+    public bool Intersects(Rectangle rect)
+    {
+        // Closest point on the rectangle to the circle's center
+        int closestX = Math.Clamp(X, rect.Left, rect.Right);
+        int closestY = Math.Clamp(Y, rect.Top, rect.Bottom);
+
+        // Distance squared from center to that point
+        int dx = X - closestX;
+        int dy = Y - closestY;
+        int distanceSquared = dx * dx + dy * dy;
+
+        return distanceSquared <= Radius * Radius;
+    }
 
     public override readonly bool Equals(object obj) => obj is Circle other && Equals(other);
 

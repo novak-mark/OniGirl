@@ -1,3 +1,5 @@
+namespace OniGirl;
+
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
@@ -22,7 +24,7 @@ public class ImpIdle : EnemyState
             _idleAnimation.sourceRegion.textureHeight / 2f
         );
 
-        _idleAnimation.Scale = new Vector2(2.0f,2.0f);
+        _idleAnimation.Scale = new Vector2(enemy.ScaleFactor,enemy.ScaleFactor);
 
              
     }
@@ -37,9 +39,16 @@ public class ImpIdle : EnemyState
         
         enemy.velocity.Y = 0;
 
-        
+       
         _idleAnimation.Update(gameTime);
-        
+
+        var imp = (Imp)enemy;
+        if (imp.PlayerInRange() && imp.shootCooldown <= 0f)
+        {
+            imp.SwitchState(imp.attackState);
+        }
+
+
     }
 
     
