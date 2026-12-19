@@ -23,8 +23,10 @@ public class Imp : Enemy
     public List<Projectile> projectiles;
 
     public float shootCooldown = 0f;
-    public const float SHOOT_COOLDOWN_TIME = 2f;   // seconds between shots
-    public const float ATTACK_RANGE = 400f;         // pixels
+    public const float SHOOT_COOLDOWN_TIME = 14f;   // seconds between shots
+    public const float ATTACK_RANGE = 800f;         // pixels
+
+    public const int PROJECTILE_OFFSET = 100;
 
 
     public SpriteEffects effect;
@@ -64,9 +66,10 @@ public class Imp : Enemy
 
     public void FireProjectile()
     {
-        // Fire toward the player's facing
+        
         int dir = (targetPlayer.position.X < position.X) ? -1 : 1;
-        var p = new Projectile(gameAtlas, position, dir);
+        Vector2 projectilePosition = new Vector2(position.X - PROJECTILE_OFFSET,position.Y);
+        var p = new Projectile(gameAtlas, projectilePosition, dir);
         projectiles.Add(p);
         shootCooldown = SHOOT_COOLDOWN_TIME;
     }

@@ -76,6 +76,8 @@ public class AnimatedSprite : Sprite
     public void Reset()
     {
         _currentFrame = 0;
+        _totalElapsed = TimeSpan.Zero;
+        sourceRegion = _animation.Frames[0];
 
     }
    

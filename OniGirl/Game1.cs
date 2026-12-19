@@ -1,10 +1,11 @@
-﻿using System;
+﻿namespace OniGirl;
+using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-
-namespace OniGirl;
+using OniGirl.Physics;
 
 public class Game1 : Game
 {
@@ -12,6 +13,9 @@ public class Game1 : Game
     private SpriteBatch _spriteBatch;
 
     private Imp _imp;
+
+
+    private Skull _skull;
 
     private Texture2D _backgroundFrontLayer;
 
@@ -45,6 +49,8 @@ public class Game1 : Game
     private TextureAtlas gameAtlas;
 
     private Player _oniGirl;
+
+    private PhysicsWorld _physics_world;
     //Player regions
     
     private TextureRegion _playerportrait;
@@ -72,7 +78,7 @@ public class Game1 : Game
     private Camera2D _camera;
 
 
-    private CollisionController _collisionController;
+   
 
     private List<Projectile> _projectiles = new();
 
@@ -81,16 +87,20 @@ public class Game1 : Game
 
     private const int MAX_HEALTH = 6; 
 
-    private Vector2 START_POSITION = new Vector2(800,1210);
-    private Vector2 IMP_POSITION = new Vector2(1700,1260);
+    private Vector2 START_POSITION = new Vector2(200,750);
+    private Vector2 IMP_POSITION = new Vector2(1400,850);
+    private Vector2 SKULL_POSITION = new Vector2(800,1460);
 
     private Vector2 PROJECTILE_START = new Vector2(1700,1260);
 
     private float PLAYER_SCALE = 1.3f;
     private float ENEMY_SCALE = 1.3f;
-    
 
-    
+    private float _gameOverTimer = -1f;
+    private const float GAME_OVER_DELAY = 10f; 
+
+
+
 
     public Game1()
     {
@@ -108,6 +118,8 @@ public class Game1 : Game
         
         
         _camera = new Camera2D(GraphicsDevice.Viewport.Width,GraphicsDevice.Viewport.Height);
+
+        
 
         base.Initialize();
     }
@@ -155,10 +167,10 @@ public class Game1 : Game
 
         
 
-      
+        _physics_world = new PhysicsWorld(_tileCollisions);
 
         
-        _collisionController = new CollisionController();
+        
 
         _playerportrait = playerAtlas.GetTextureRegion("portrait");
         _fullHeart = gameAtlas.GetTextureRegion("heart");
@@ -169,6 +181,8 @@ public class Game1 : Game
 
         _imp = new Imp(gameAtlas,IMP_POSITION,20,ENEMY_SCALE,_oniGirl,_projectiles);
         _impDirection = 1;
+
+        _skull = new Skull(gameAtlas,SKULL_POSITION,4,ENEMY_SCALE,_oniGirl);
 
         _playerHit = false;
 
@@ -246,78 +260,90 @@ public class Game1 : Game
         
         
         
-
-        if(_collisionController.DetectCollision(_oniGirl.collisionBox,_fireball))
-        {
-            _fireball = null;
-            _oniGirl.SwitchState(_oniGirl.hitState);
-            _oniGirl.TakeDMG(1);
-            _playerHit = true;
-        }
-        if(_oniGirl.currentState is PlayerAttack attack && attack._attackBounds is Rectangle rect 
-        &&_collisionController.DetectAttackCollision(rect,_enemyBoundingBox))
-        {
-            if(_imp != null)
-            {
-                _imp.SwitchState(_imp.hitState);
-                _imp.TakeDmg(2);
-            }
-
-        }
         if(_imp != null &&_imp.is_dead)
         {
             _imp.SwitchState(_imp.deathState);
             _imp = null;
         }
 
+
+
+        
         
 
-        //apply gravity
-        _oniGirl.velocity.Y += 0.5f;
-        //cap the falling speed
-        if(_oniGirl.velocity.Y > 5f)
+        
+        _oniGirl.physicsBody.Velocity = _oniGirl.velocity;
+        _physics_world.CheckCollision(_oniGirl.physicsBody);    
+        _oniGirl.position = _oniGirl.physicsBody.Position;
+        _oniGirl.velocity = _oniGirl.physicsBody.Velocity;
+
+     
+        if (!_oniGirl.physicsBody.IsOnGround && _oniGirl.velocity.Y > 0.5f
+      && _oniGirl.currentState != _oniGirl.fallJumpState  
+      && _oniGirl.currentState != _oniGirl.hitState)
         {
-            _oniGirl.velocity.Y = 5f;
-        }
-    
-         
-        
-        
-        _oniGirl.position.X += _oniGirl.velocity.X;
-        _oniGirl.position.Y += _oniGirl.velocity.Y;
-
-        CollisionType collisions= _collisionController.CheckCollision(_oniGirl,_tileCollisions);
-
-        if(collisions.Bottom)
-        {
-            _oniGirl.velocity.Y = 0;
+            _oniGirl.SwitchState(_oniGirl.fallJumpState);
         }
 
-       
-    
+
+
+
         _oniGirl.Update(gameTime);
-
-        
-
-        
+       
         _camera.Follow(_oniGirl.position);
        
 
         if(_imp != null)
         {
             _imp.Update(gameTime);
+            
         }
+
+        if(_skull != null)
+        {
+            _skull.Update(gameTime);
+        }
+        
 
 
         for (int i = _projectiles.Count - 1; i >= 0; i--)
         {
-            if (_projectiles[i].projectileBounds.Intersects(_oniGirl.collisionBox)) // adapt
+            if (_projectiles[i].projectileBounds.Intersects(_oniGirl.physicsBody.Bounds)) 
             {
-                _oniGirl.TakeDMG(1);
+                _oniGirl.TakeDMG(1,_projectiles[i].position.X);
                 _projectiles.RemoveAt(i);
+            }
+            else if(_projectiles[i].projectileBounds.Intersects(_enemyBoundingBox))
+            {
+                _imp.TakeDmg(10);
+                _imp.SwitchState(_imp.hitState);
+                _projectiles.RemoveAt(i);
+            }
+
+            if(_oniGirl.currentState is PlayerAttack parry && parry._attackBounds is Rectangle attackrect 
+        &&_projectiles[i].projectileBounds.Intersects(attackrect))
+            {
+                //reverse the direction of the projectile
+                _projectiles[i].direction *= -1;
             }
         }
 
+        if(_oniGirl.is_dead)
+        {
+            if (_gameOverTimer < 0f)
+            {
+                Console.WriteLine("game over player is dead, restart game");
+                _gameOverTimer = GAME_OVER_DELAY;
+            }
+            _gameOverTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+            if(_gameOverTimer <= 0f)
+            {
+                Exit();
+            }
+
+           
+        }
 
 
         base.Update(gameTime);
@@ -382,7 +408,7 @@ public class Game1 : Game
         // TODO: Add your drawing code here
         _spriteBatch.Begin(transformMatrix: _camera.GetTransformation(),samplerState: SamplerState.PointClamp);
         
-        _tileCollisions.Draw(_spriteBatch);
+       // _tileCollisions.Draw(_spriteBatch);
 
        _tileFg.Draw(_spriteBatch);
        _tileMg.Draw(_spriteBatch);
@@ -403,20 +429,29 @@ public class Game1 : Game
         foreach (var p in _projectiles) p.Draw(_spriteBatch);
 
         
-         _spriteBatch.Draw
+        _spriteBatch.Draw
         (
             _rectTexture,
-            _oniGirl.collisionBox,
+            _oniGirl.physicsBody.Bounds,
             Color.White
         );
         
         _oniGirl.Draw(_spriteBatch);
+     
+       
+        
+
+        if(_skull != null)
+        {
+            _skull.Draw(_spriteBatch);
+        }
 
         if(_imp != null)
         {
             _imp.Draw(_spriteBatch);
+           
         }
-
+        
         if(_fireball != null)
         {
             _fireball.Draw(_spriteBatch);                

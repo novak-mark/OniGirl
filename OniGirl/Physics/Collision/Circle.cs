@@ -60,6 +60,12 @@ public readonly struct Circle : IEquatable<Circle>
        return distanceSqaured < radiiSquared;
 
     }
+
+    public bool ContainsPoint(Point point, Circle obj)
+    {
+        var vector2 = new Vector2(point.X - obj.X, point.Y - obj.Y);
+        return vector2.Length() <= obj.Radius;
+    }
     public bool Intersects(Rectangle rect)
     {
         // Closest point on the rectangle to the circle's center

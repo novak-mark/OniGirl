@@ -1,3 +1,4 @@
+namespace  OniGirl;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
@@ -44,6 +45,7 @@ public class PlayerHeal : PlayerState
         
         if(_healAnimation.PlayOnce(gameTime))
         {
+            player.Heal(1);
             player.SwitchState(player.idleState);
         }
        

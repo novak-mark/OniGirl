@@ -1,3 +1,4 @@
+namespace  OniGirl;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
@@ -14,6 +15,8 @@ public class PlayerAttack : PlayerState
     //frames when the attack is active
     private const int ActiveStartFrame = 2;
     private const int ActiveEndFrame   = 4;
+
+   
     public override AnimatedSprite playerAnimation => _attackAnimation;
 
    
@@ -21,12 +24,15 @@ public class PlayerAttack : PlayerState
 
     public Vector2 Origin;
 
+    private const float PivotX = 137f;
+
     
 
 
     public PlayerAttack(Player player) : base(player)
     {
       
+        
 
         _attackAnimation  = player.playerAtlas.CreateAnimatedSprite("playerattack");
 
@@ -57,11 +63,13 @@ public class PlayerAttack : PlayerState
         }
 
         int current_frame = _attackAnimation.GetCurrentFrame();
-
+        int offset = player.direction == 1 ? 125 : -125;
         if(current_frame >= ActiveStartFrame && current_frame <= ActiveEndFrame)
         {
+            
+
             _attackBounds = new Rectangle(
-            (int)(player.position.X - (player.width / 2f) + 125),
+            (int)(player.position.X - (player.width / 2f) + offset),
             (int)(player.position.Y - (player.height / 2f)),
             (int)player.width,
             (int)player.height
@@ -85,17 +93,26 @@ public class PlayerAttack : PlayerState
 
     public override void Draw(SpriteBatch batch,SpriteEffects effects)
     {
+        bool flip = false;
         if(player.direction == 1)
         {
-            _attackAnimation.Effects = SpriteEffects.FlipHorizontally;
+             _attackAnimation.Effects = SpriteEffects.FlipHorizontally;
+             flip = true;
         }
         else
         {
             _attackAnimation.Effects = SpriteEffects.None;
+            flip = false;
         }
-        _attackAnimation.Draw(batch,player.position);
-
         
+
+        float frameWidth = _attackAnimation.sourceRegion.textureWidth;
+        float frameHeight = _attackAnimation.sourceRegion.textureHeight;
+
+        _attackAnimation.Origin = new Vector2(flip ? frameWidth - PivotX : PivotX, frameHeight / 2f);
+        _attackAnimation.Draw(batch, player.position);
+
+
 
     }
 

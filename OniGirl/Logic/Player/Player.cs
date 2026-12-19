@@ -1,29 +1,51 @@
+namespace OniGirl;
+
+
+
+using OniGirl.Physics;
 using System;
 using System.Transactions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
+
 public class Player
 {
+    const int LEG_W = 30;
+    const int LEG_H = 8;
+    const int CHEST_W = 42;
+    const int CHEST_H = 64;
+
+
     private int _maxHP;
 
     private KeyboardState _currentKeyboard;
 
     private KeyboardState _previousKeyboard;
-    public Vector2 velocity;
 
-    public Rectangle collisionBox;
+    public Vector2 velocity;
+  
+
+    public PhysicsBody physicsBody;
+
+    //public PhysicsBody legBody;
+
+    //public Rectangle legBox;        
+    //public Rectangle chestBox;        
+    public Rectangle hurtBox;         
 
     public float SPEED = 2f;
 
-    public float JUMP = 15f;
+    public float JUMP = 18f;
 
     public float GRAVITY = 0.5f;
 
     public float groundY;
 
     public int currentHP;
+
+    public bool is_dead;
 
     public TextureAtlas playerAtlas;
 
@@ -49,6 +71,8 @@ public class Player
     public PlayerRunTurn turnRunState;
 
     public PlayerJumpStart startJumpState;
+
+    public PlayerState deathState;
 
     public PlayerJumpFall  fallJumpState;
     public PlayerJumpExit exitJumpState;
@@ -78,14 +102,20 @@ public class Player
 
         this.ScaleFactor = scaleFactor;
 
-        this.collisionBox = new Rectangle((int)startPosition.X,(int)startPosition.Y,64,64);
+        physicsBody = new PhysicsBody
+        {
+            Position = startPosition,
+            Velocity = Vector2.Zero
+        };
+        physicsBody.Update(CHEST_W,CHEST_H);
+        
 
 
         currentHP = _maxHP;
 
         playerEffect = SpriteEffects.None;
 
-        velocity = Vector2.Zero;
+        
 
         idleState = new PlayerIdle(this);
         walkState = new PlayerWalk(this);
@@ -99,12 +129,22 @@ public class Player
         fallJumpState = new PlayerJumpFall(this);
         exitJumpState = new PlayerJumpExit(this);
         hitState = new PlayerHit(this);
+        deathState = new PlayerDeath(this);
         
         currentState = idleState;
 
         this.width = (int)currentState.playerAnimation.Width;
         this.height = (int)currentState.playerAnimation.Height;
 
+
+      
+
+        
+        //this.chestBox = new Rectangle((int)startPosition.X, (int) startPosition.Y,CHEST_W,CHEST_H);
+        //this.legBox = new Rectangle((int)startPosition.X, (int) startPosition.Y,LEG_W,LEG_H);
+
+        is_dead = false;
+        
         
     }
 
@@ -113,7 +153,9 @@ public class Player
         currentState?.Exit();
         currentState = newState;
         currentState?.Enter();
+
     }
+  
 
     public void HandleInput()
     {
@@ -129,21 +171,7 @@ public class Player
     public void Update(GameTime gameTime)
     {
 
-
-        collisionBox.X = (int)(position.X - (width / 2f));
-        collisionBox.Y = (int)(position.Y - (height / 2f));
-
-     
         currentState.Update(gameTime);
-
-
-
-
-
-
-
-
-
 
     }
 
@@ -153,12 +181,20 @@ public class Player
          
     }
 
-    public void TakeDMG(int DMG)
+    public void TakeDMG(int DMG, float sourceX)
     {
         currentHP -= DMG;
         if(currentHP <= 0)
         {
-            //player dead
+            SwitchState(deathState);
+            Console.WriteLine("player is dead");
+            is_dead = true;
+        }
+        else
+        {
+            int knock_back_dir = position.X < sourceX ? -1 : 1;
+            hitState.SetKnockback(knock_back_dir);
+            SwitchState(hitState);
         }
         
     }

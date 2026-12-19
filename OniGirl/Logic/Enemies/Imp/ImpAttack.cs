@@ -13,7 +13,7 @@ public class ImpAttack : EnemyState
 
     public ImpAttack(Enemy enemy) : base(enemy)
     {
-        _attackAnimation = enemy.gameAtlas.CreateAnimatedSprite("impidle"); // your cast anim
+        _attackAnimation = enemy.gameAtlas.CreateAnimatedSprite("impidle");
         _attackAnimation.Origin = new Vector2(
             _attackAnimation.sourceRegion.textureWidth  / 2f,
             _attackAnimation.sourceRegion.textureHeight / 2f
@@ -24,7 +24,7 @@ public class ImpAttack : EnemyState
     public override void Enter()
     {
         _fired = false;
-        _attackAnimation.Reset(); // if your AnimatedSprite supports it
+       
     }
 
     public override void Update(GameTime gameTime)
@@ -34,14 +34,13 @@ public class ImpAttack : EnemyState
 
         _attackAnimation.Update(gameTime);
 
-        // Fire once, partway through the animation
-        if (!_fired && _attackAnimation.GetCurrentFrame() >= 2) // tune to your anim
+       
+        if (!_fired && _attackAnimation.GetCurrentFrame() >= 2) 
         {
             ((Imp)enemy).FireProjectile();
             _fired = true;
         }
 
-        // Animation finished → back to idle
         if (_attackAnimation.PlayOnce(gameTime))
         {
             var imp = (Imp)enemy;

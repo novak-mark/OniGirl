@@ -1,3 +1,4 @@
+namespace  OniGirl;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
@@ -55,8 +56,18 @@ public class PlayerJumpFall : PlayerState
 
     public override void HandleInput(KeyboardState current, KeyboardState previous, MouseState mouse)
     {
-     
-        
+
+        if (current.IsKeyDown(Keys.D))
+        {
+            player.velocity.X = player.SPEED * 2;
+            player.direction = 1;
+        }
+        else if (current.IsKeyDown(Keys.A))
+        {
+
+            player.velocity.X = -player.SPEED * 2;
+            player.direction = 0;
+        }
     }
 
     public override void Draw(SpriteBatch batch,SpriteEffects effects)

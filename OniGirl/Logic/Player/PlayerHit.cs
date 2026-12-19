@@ -1,3 +1,4 @@
+namespace  OniGirl;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
@@ -9,12 +10,23 @@ public class PlayerHit : PlayerState
     private AnimatedSprite _hitAnimation;
     public override AnimatedSprite playerAnimation => _hitAnimation;
 
-   
+    private const float PivotX = 42f;   
+    private const float PivotY = 28f;   
+
+    private const float KNOCK_X   = 5f;     
+    private const float KNOCK_Y   = -4f;    
+    private const float FRICTION  = 0.85f;  
+
+
+    private int   _knockDir = 1;
+    private float _knockX;
 
 
     public float Rotation, Scale, Depth;
 
     public Vector2 Origin;
+
+    public void SetKnockback(int dir) => _knockDir = dir;
 
 
     public PlayerHit(Player player) : base(player)
@@ -35,12 +47,20 @@ public class PlayerHit : PlayerState
     public override void Enter()
     {
         Console.WriteLine("Playerhit State");
+        _knockX = _knockDir * KNOCK_X;
+        player.velocity.Y = KNOCK_Y;
         
     }
 
     public override void Update(GameTime gameTime)
     {
-        player.velocity = Vector2.Zero;
+        _knockX *= FRICTION;
+        if (MathF.Abs(_knockX) < 0.1f) 
+        {
+            _knockX = 0f;
+        }
+        player.velocity.X = _knockX;
+    
         
         if(_hitAnimation.PlayOnce(gameTime))
         {
@@ -57,15 +77,24 @@ public class PlayerHit : PlayerState
 
     public override void Draw(SpriteBatch batch,SpriteEffects effects)
     {
+        bool flip = false;
         if(player.direction == 1)
         {
-            _hitAnimation.Effects = SpriteEffects.FlipHorizontally;
+             _hitAnimation.Effects = SpriteEffects.FlipHorizontally;
+             flip = true;
         }
         else
         {
             _hitAnimation.Effects = SpriteEffects.None;
+            flip = false;
         }
-        _hitAnimation.Draw(batch,player.position);
+        
+
+        float frameWidth = _hitAnimation.sourceRegion.textureWidth;
+        float frameHeight = _hitAnimation.sourceRegion.textureHeight;
+
+        _hitAnimation.Origin = new Vector2(flip ? frameWidth - PivotX : PivotX, frameHeight / 2f);
+        _hitAnimation.Draw(batch, player.position);
 
     }
 

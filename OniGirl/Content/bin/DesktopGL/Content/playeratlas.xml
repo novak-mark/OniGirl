@@ -98,10 +98,10 @@
         <Region name="playerrunexit-15" x="126" y="927" width="63" height="53" />
         
 
-        <Region name="playerattack-1" x="1195" y="1" width="64" height="64" />
-        <Region name="playerattack-2" x="1355" y="1" width="64" height="64" />
-        <Region name="playerattack-3" x="1510" y="1" width="64" height="64" />
-        <Region name="playerattack-4" x="1574" y="1" width="160" height="64" />
+        <Region name="playerattack-1" x="1092" y="1" width="160" height="64" />
+        <Region name="playerattack-2" x="1252" y="1" width="160" height="64" />
+        <Region name="playerattack-3" x="1412" y="1" width="160" height="64" />
+        <Region name="playerattack-4" x="1572" y="1" width="160" height="64" />
         <Region name="playerattack-5" x="1092" y="65" width="160" height="64" />
         <Region name="playerattack-6" x="1252" y="65" width="160" height="64" />
         <Region name="playerattack-7" x="1412" y="65" width="160" height="64" />
@@ -114,7 +114,7 @@
         <Region name="playerattack-14" x="1252" y="193" width="160" height="64" />
         <Region name="playerattack-15" x="1412" y="193" width="160" height="64" />
         <Region name="playerattack-16" x="1572" y="193" width="160" height="64" />
-        <Region name="playerattack-17" x="1192" y="262" width="64" height="64" />
+        
 
     
         <Region name="playerheal-1"  x="1152" y="576" width="97" height="81"/>
@@ -163,33 +163,36 @@
         <Region name="playerjumpexit-23" x="640" y="400" width="64" height="80"/>
         <Region name="playerjumpexit-24" x="704" y="400" width="64" height="80"/>
 
-        <Region name="playerhit-1" x="844" y="288" width="70" height="56"/>
-        <Region name="playerhit-2" x="914" y="288" width="70" height="56"/>
-        <Region name="playerhit-3" x="984" y="288" width="70" height="56"/>
-        <Region name="playerhit-4" x="1054" y="288" width="70" height="56"/>
+       
+        <Region name="playerhit-1"  x="844"  y="287" width="70" height="58" />
+        <Region name="playerhit-2"  x="914"  y="286" width="70" height="58" />
+        <Region name="playerhit-3"  x="982"  y="288" width="70" height="58" />
+        <Region name="playerhit-4"  x="1051" y="287" width="70" height="58" />
+        <Region name="playerhit-5"  x="839"  y="344" width="70" height="58" />
+        <Region name="playerhit-6"  x="909"  y="344" width="70" height="58" />
+        <Region name="playerhit-7"  x="980"  y="344" width="70" height="58" />
+        <Region name="playerhit-8"  x="1051" y="347" width="70" height="58" />
+        <Region name="playerhit-9"  x="842"  y="409" width="70" height="58" />
+        <Region name="playerhit-10" x="910"  y="407" width="70" height="58" />
+        <Region name="playerhit-11" x="988"  y="413" width="70" height="58" />
+        <Region name="playerhit-12" x="1058" y="413" width="70" height="58" />
+        <Region name="playerhit-13" x="850"  y="474" width="70" height="58" />
+        <Region name="playerhit-14" x="920"  y="474" width="70" height="58" />
+        <Region name="playerhit-15" x="990"  y="474" width="70" height="58" />
+        <Region name="playerhit-16" x="1061" y="474" width="70" height="58" />
+        <Region name="playerhit-17" x="852"  y="534" width="70" height="58" />
+        <Region name="playerhit-18" x="922"  y="534" width="70" height="58" />
+        <Region name="playerhit-19" x="992"  y="534" width="70" height="58" />
+        <Region name="playerhit-20" x="1062" y="534" width="70" height="58" />
+        <Region name="playerhit-21" x="851"  y="593" width="70" height="58" />
+        <Region name="playerhit-22" x="921"  y="593" width="70" height="58" />
 
-        <Region name="playerhit-5" x="850" y="344" width="64" height= "64"/>
-        <Region name="playerhit-6" x="914" y="344" width="64" height="64"/>
-        <Region name="playerhit-7" x="993" y="344" width="64" height="64"/>
-        <Region name="playerhit-8" x="1057" y="344" width="64" height= "64"/>
-
-        <Region name="playerhit-9"  x="865"  y="408" width="64" height= "64"/>
-        <Region name="playerhit-10" x="929"  y="408" width="64" height= "64"/>
-        <Region name="playerhit-11" x="993"  y="408" width="64" height= "64"/>
-        <Region name="playerhit-12" x="1054" y="408" width="64" height= "64"/>
-
-        <Region name="playerhit-13" x="865" y="472" width="64" height= "64"/>
-        <Region name="playerhit-14" x="929" y="472" width="64" height= "64"/>
-        <Region name="playerhit-15" x="993" y="472" width="64" height= "64"/>
-        <Region name="playerhit-16" x="1061" y="472" width="64" height= "64"/>
-        
-        <Region name="playerhit-17" x="865" y="532" width="64" height= "64"/>
-        <Region name="playerhit-18" x="929" y="532" width="64" height= "64"/>
-        <Region name="playerhit-19" x="993" y="532" width="64" height= "64"/>
-        <Region name="playerhit-20" x="1065" y="532" width="64" height= "64"/>
-
-        <Region name="playerhit-21" x="855" y="596" width="64" height= "64"/>
-        <Region name="playerhit-22" x="919" y="596" width="64" height= "64"/>
+        <Region name="playerdeath-1" x="577" y="935" width="79" height="25"/>
+        <Region name="playerdeath-2" x="656" y="935" width="79" height="25"/>
+        <Region name="playerdeath-3" x="735" y="935" width="79" height="25"/>
+        <Region name="playerdeath-4" x="814" y="935" width="79" height="25"/>
+        <Region name="playerdeath-5" x="893" y="935" width="79" height="25"/>
+        <Region name="playerdeath-6" x="972" y="935" width="79" height="25"/>
         
 
         <Region name="portrait"      x="1664" y="672" width="256" height="410" />
@@ -270,7 +273,7 @@
             <Frame region="playerrun-19"/>
             <Frame region="playerrun-20"/>
         </Animation>
-        <Animation name="playerattack" delay="50">
+        <Animation name="playerattack" delay="40">
             <Frame region="playerattack-1"/>
             <Frame region="playerattack-2"/>
             <Frame region="playerattack-3"/>
@@ -287,7 +290,7 @@
             <Frame region="playerattack-14"/>
             <Frame region="playerattack-15"/>
             <Frame region="playerattack-16"/>
-            <Frame region="playerattack-17"/>
+          
         </Animation>
         <Animation name="playerrunexit" delay="60">
             <Frame region="playerrunexit-1"/>
@@ -366,7 +369,7 @@
             <Frame region="playerjumpexit-23"/>
             <Frame region="playerjumpexit-24"/>
         </Animation>
-        <Animation name="playerhit" delay="90">
+        <Animation name="playerhit" delay="50">
             <Frame region="playerhit-1"/>
             <Frame region="playerhit-2"/>
             <Frame region="playerhit-3"/>
@@ -389,6 +392,14 @@
             <Frame region="playerhit-20"/>
             <Frame region="playerhit-21"/>
             <Frame region="playerhit-22"/>
+        </Animation>
+        <Animation name="playerdeath" delay="70">
+            <Frame region="playerdeath-1"/>
+            <Frame region="playerdeath-2"/>
+            <Frame region="playerdeath-3"/>
+            <Frame region="playerdeath-4"/>
+            <Frame region="playerdeath-5"/>
+            <Frame region="playerdeath-6"/>
         </Animation>
     </Animations>
 </TextureAtlas>

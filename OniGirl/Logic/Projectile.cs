@@ -1,3 +1,5 @@
+namespace OniGirl;
+
 using System;
 using System.Transactions;
 using Microsoft.Xna.Framework;
@@ -29,7 +31,7 @@ public class Projectile
 
     
     private float _lifeTime;     
-    private const float MAX_LIFE = 4f;
+    private const float MAX_LIFE = 12f;
     public bool IsExpired => _lifeTime <= 0f;
 
     
@@ -66,6 +68,8 @@ public class Projectile
             (int)(position.Y + (_projectileSprite.sourceRegion.textureHeight * 0.5f)),
             (int) (_projectileSprite.sourceRegion.textureWidth * 0.5f)
         );
+
+
         
         
        
@@ -73,7 +77,8 @@ public class Projectile
 
     public void Draw(SpriteBatch batch)
     {
-        var effects = direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+        var effects = direction < 0 ?  SpriteEffects.None : SpriteEffects.FlipHorizontally;
+        _projectileSprite.Effects = effects;
         _projectileSprite.Draw
         (
             batch,

@@ -42,11 +42,15 @@ public class TileMap
         this.tileWidth = tileSet.tileWidth * scale.X;
         this.tileHeight = tileSet.tileHeight * scale.Y;
 
+        
+
     }
 
     public void SetTile(int index, int tileSetID)
     {
-        tiles[index] = tileSetID;
+        //tiles[index] = tileSetID;
+        uint raw = (uint)tileSetID;
+        tiles[index] = (raw == 0) ? -1 : (int)(raw & 0x0FFFFFFF);
     }
 
     public void SetTile(int column,int row, int tileSetID)
@@ -68,6 +72,7 @@ public class TileMap
         for(int i=0; i < count; i++)
         {
             int tileSetIndex = tiles[i];
+           
             TextureRegion tileTextureRegion = tileSet.getTile(tileSetIndex);
 
             int x = i % columns;

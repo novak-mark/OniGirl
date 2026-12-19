@@ -20,6 +20,19 @@
         <Region name="impdeath-6" x="2159"  y="384"   width="79"  height="69" />
         <Region name="impdeath-7" x="2238"  y="384"   width="79"  height="69" />
 
+        <Region name="skullidle-1"  x="1856" y="832" width="64" height="64" />
+        <Region name="skullidle-2"  x="1920" y="832" width="64" height="64" />
+        <Region name="skullidle-3"  x="1984" y="832" width="64" height="64" />
+        <Region name="skullidle-4"  x="2048" y="832" width="64" height="64" />
+        <Region name="skullidle-5"  x="2112" y="832" width="64" height="64" />
+
+        <Region name="skulldeath-1"  x="1856" y="896" width="64" height="64" />
+        <Region name="skulldeath-2"  x="1920" y="896" width="64" height="64" />
+        <Region name="skulldeath-3"  x="1984" y="896" width="64" height="64" />
+        <Region name="skulldeath-4"  x="2048" y="896" width="64" height="64" />
+        <Region name="skulldeath-5"  x="2112" y="896" width="64" height="64" />
+
+
         <Region name="fireball"    x="0"    y="384"   width="48"  height="32" />
 
         <Region name="heart"       x="0"    y="576"   width="32"  height="32"/>
@@ -50,6 +63,20 @@
             <Frame region="impdeath-5"/>
             <Frame region="impdeath-6"/>
             <Frame region="impdeath-7"/>
+        </Animation>
+        <Animation name="skullidle" delay="70">
+            <Frame region="skullidle-1"/>
+            <Frame region="skullidle-2"/>
+            <Frame region="skullidle-3"/>
+            <Frame region="skullidle-4"/>
+            <Frame region="skullidle-5"/>
+        </Animation>
+        <Animation name="skulldeath" delay="70">
+            <Frame region="skulldeath-1"/>
+            <Frame region="skulldeath-2"/>
+            <Frame region="skulldeath-3"/>
+            <Frame region="skulldeath-4"/>
+            <Frame region="skulldeath-5"/>
         </Animation>
     </Animations>
 </TextureAtlas>
