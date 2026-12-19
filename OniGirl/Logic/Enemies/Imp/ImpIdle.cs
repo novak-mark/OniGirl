@@ -35,9 +35,9 @@ public class ImpIdle : EnemyState
 
     public override void Update(GameTime gameTime)
     {
-        enemy.velocity.X = 0;
+        enemy.PhysicsBody.Velocity.X = 0;
         
-        enemy.velocity.Y = 0;
+        enemy.PhysicsBody.Velocity.Y = 0;
 
        
         _idleAnimation.Update(gameTime);

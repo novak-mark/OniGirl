@@ -1,6 +1,7 @@
 namespace OniGirl.Physics;
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using Microsoft.Xna.Framework;
 
 
@@ -24,20 +25,63 @@ public class PhysicsWorld
 
     }
 
-     public CollisionType CheckCollision(PhysicsBody body)
+    public void ObjectCollision(PhysicsBody body, PhysicsBody other)
+    {
+       
+        Rectangle bodyBounds = body.Bounds;
+        Rectangle otherBounds = other.Bounds;
+        if (!bodyBounds.Intersects(otherBounds)) return;
+        Rectangle overlap = Rectangle.Intersect(bodyBounds,otherBounds);
+
+        if(overlap.Width < overlap.Height)
+        {
+            if(bodyBounds.Center.X < otherBounds.Center.X)
+            {
+                body.Position.X += -overlap.Width; 
+                
+            }
+            else
+            {
+                body.Position.X += overlap.Width;
+            }
+            body.Velocity.X = 0;
+
+            
+        }
+        else
+        {
+            if(bodyBounds.Center.Y < otherBounds.Center.Y)
+            {
+                body.Position.Y -= overlap.Height;
+                if (body.Velocity.Y > 0) body.Velocity.Y = 0;
+                body.IsOnGround = true;
+
+            }
+            else
+            {
+                body.Position.Y += overlap.Height;
+                if (body.Velocity.Y < 0) body.Velocity.Y = 0;
+            }
+        }
+    }
+    
+
+    public CollisionType TileCollision(PhysicsBody body)
     {
         //store the type of collision
 
         var collisionType = new CollisionType();
-
-        //if onground remove jitter
-        if(IsGrounded(body) && body.Velocity.Y >= 0f)
+        if(body.IsGravity)
         {
-              body.Velocity.Y = 0f;
-        }
-        else
-        {
-            body.Velocity.Y = MathF.Min(body.Velocity.Y + GRAVITY, MaxFallSpeed);
+            //if onground remove jitter
+            if(IsGrounded(body) && body.Velocity.Y >= 0f)
+            {
+                body.Velocity.Y = 0f;
+            }
+            else
+            {
+                body.Velocity.Y = MathF.Min(body.Velocity.Y + GRAVITY, MaxFallSpeed);
+            }
         }
         //check X axis
         body.Position.X += body.Velocity.X;
@@ -61,7 +105,7 @@ public class PhysicsWorld
 
 
 
-
+        
         //check y axis
         body.Position.Y += body.Velocity.Y;
 

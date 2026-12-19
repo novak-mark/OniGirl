@@ -49,14 +49,14 @@ public class PlayerRunTurn : PlayerState
     {
         Console.WriteLine("Run TurnState");
 
-        player.velocity.X = 0;
+        player.PhysicsBody.Velocity.X = 0;
         
        
     }
 
     public override void Update(GameTime gameTime)
     {
-        player.velocity.X = 0;
+        player.PhysicsBody.Velocity.X = 0;
 
         if(_runTurn.PlayOnce(gameTime))
         {

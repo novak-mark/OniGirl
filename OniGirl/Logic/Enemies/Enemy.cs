@@ -1,10 +1,11 @@
+namespace  OniGirl;
 using System;
 using System.Transactions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
-public abstract class Enemy
+public abstract class Enemy : PhysicsEntity
 {
     protected EnemyState currentState;
     private int _maxHP;
@@ -18,10 +19,6 @@ public abstract class Enemy
     public int height;
 
     public TextureAtlas gameAtlas;
-
-   
-    public Vector2 position;
-    public Vector2 velocity;
 
     public Vector2 Origin;
 
@@ -38,7 +35,7 @@ public abstract class Enemy
     public Enemy(TextureAtlas gameAtlas,Vector2 startPosition, int HP,float scaleFactor)
     {
         this.gameAtlas = gameAtlas;
-        this.position = startPosition;
+        PhysicsBody.Position = startPosition;
         this._maxHP = HP;
 
         this.currentHP = _maxHP;
@@ -55,10 +52,6 @@ public abstract class Enemy
 
        
     }
-
-    public abstract void Update(GameTime gameTime);
-
-    public abstract void Draw(SpriteBatch batch);
 
     public void TakeDmg(int DMG)
     {

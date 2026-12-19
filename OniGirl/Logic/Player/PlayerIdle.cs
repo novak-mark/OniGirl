@@ -34,9 +34,10 @@ public class PlayerIdle : PlayerState
 
     public override void Update(GameTime gameTime)
     {
-        player.velocity.X = 0;
-        
-        player.velocity.Y = 0;
+      
+
+        player.PhysicsBody.Velocity.X = 0;
+        player.PhysicsBody.Velocity.Y = 0;
 
        
         

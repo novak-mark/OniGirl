@@ -41,7 +41,7 @@ public class PlayerHeal : PlayerState
 
     public override void Update(GameTime gameTime)
     {
-        player.velocity = Vector2.Zero;
+        player.PhysicsBody.Velocity = Vector2.Zero;
         
         if(_healAnimation.PlayOnce(gameTime))
         {

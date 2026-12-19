@@ -56,7 +56,7 @@ public class PlayerWalk : PlayerState
 
            player.direction = 1;
 
-           player.velocity.X = player.SPEED;
+           player.PhysicsBody.Velocity.X = player.SPEED;
         }
         else if (current.IsKeyDown(Keys.A))
         {
@@ -64,7 +64,7 @@ public class PlayerWalk : PlayerState
 
           player.direction = 0;
 
-          player.velocity.X = -player.SPEED;
+          player.PhysicsBody.Velocity.X = -player.SPEED;
 
 
         }

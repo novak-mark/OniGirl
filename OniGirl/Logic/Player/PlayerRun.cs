@@ -73,12 +73,12 @@ public class PlayerRun : PlayerState
         }
         if (current.IsKeyDown(Keys.D))
         {
-           player.velocity.X = player.SPEED * 2;
+           player.PhysicsBody.Velocity.X = player.SPEED * 2;
         }
         else if (current.IsKeyDown(Keys.A))
         {
         
-          player.velocity.X = -player.SPEED * 2;
+          player.PhysicsBody.Velocity.X = -player.SPEED * 2;
 
         }
         else

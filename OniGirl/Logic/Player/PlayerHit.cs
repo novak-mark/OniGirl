@@ -47,8 +47,11 @@ public class PlayerHit : PlayerState
     public override void Enter()
     {
         Console.WriteLine("Playerhit State");
+
         _knockX = _knockDir * KNOCK_X;
-        player.velocity.Y = KNOCK_Y;
+       
+        player.PhysicsBody.Velocity.X = _knockDir * KNOCK_X;
+        player.PhysicsBody.Velocity.Y = KNOCK_Y;
         
     }
 
@@ -59,7 +62,7 @@ public class PlayerHit : PlayerState
         {
             _knockX = 0f;
         }
-        player.velocity.X = _knockX;
+        player.PhysicsBody.Velocity.X = _knockX;
     
         
         if(_hitAnimation.PlayOnce(gameTime))

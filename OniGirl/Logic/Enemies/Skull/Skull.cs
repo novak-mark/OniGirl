@@ -34,9 +34,11 @@ public class Skull : Enemy
 
         currentState = idleState;
 
+        HasGravity = false;
+
     } 
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World other)
     {
         if(is_dead == false)
         {
@@ -44,7 +46,10 @@ public class Skull : Enemy
         }
         
     }
-
+    public override void OnHit(Entity other, World world)
+    {
+        
+    }
  
 
     public override void Draw(SpriteBatch batch)

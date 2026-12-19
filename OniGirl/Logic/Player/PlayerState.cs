@@ -5,27 +5,18 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 
-public abstract class PlayerState
+public abstract class PlayerState :  EntityState<Player>
 {
-    protected Player player;
+    protected Player player => entityType;
    
     public abstract AnimatedSprite playerAnimation {get; }
 
+     public abstract void HandleInput(KeyboardState current, KeyboardState previous, MouseState mouse);
+    public override AnimatedSprite entityAnimation => playerAnimation;
+
     
-    protected PlayerState(Player player)
-    {
-        this.player = player;
-    }
+    protected PlayerState(Player player) : base(player) { }
 
-    public abstract void Enter();
-
-    public abstract void Update(GameTime gameTime);
-
-    public abstract void Draw(SpriteBatch batch,SpriteEffects effects);
-
-    public abstract void HandleInput(KeyboardState current,KeyboardState previous, MouseState mouse);
-
-    public abstract void Exit();
 
 }
 

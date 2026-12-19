@@ -1,30 +1,21 @@
+namespace  OniGirl;
 using System.Transactions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 
-public abstract class EnemyState
+public abstract class EnemyState : EntityState<Enemy>
 {
-    protected Enemy enemy;
+    protected Enemy enemy => entityType;
    
     public abstract AnimatedSprite enemyAnimation {get; }
 
     
-    protected EnemyState(Enemy enemy)
-    {
-        this.enemy = enemy;
-    }
-
-    public abstract void Enter();
-
-    public abstract void Update(GameTime gameTime);
-
-    public abstract void Draw(SpriteBatch batch,SpriteEffects effects);
+    public override AnimatedSprite entityAnimation => enemyAnimation;
 
     
-
-    public abstract void Exit();
+    protected EnemyState(Enemy enemy) : base(enemy) { }
 
 }
 

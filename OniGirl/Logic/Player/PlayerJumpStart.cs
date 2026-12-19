@@ -37,7 +37,7 @@ public class PlayerJumpStart : PlayerState
         
        
         
-        player.velocity.Y = -player.JUMP;
+        player.PhysicsBody.Velocity.Y = -player.JUMP;
 
        
         
@@ -59,13 +59,13 @@ public class PlayerJumpStart : PlayerState
      
         if (current.IsKeyDown(Keys.D))
         {
-           player.velocity.X = player.SPEED * 2;
+           player.PhysicsBody.Velocity.X = player.SPEED * 2;
            player.direction = 1;
         }
         else if (current.IsKeyDown(Keys.A))
         {
         
-          player.velocity.X = -player.SPEED * 2;
+          player.PhysicsBody.Velocity.X = -player.SPEED * 2;
           player.direction = 0;
 
         }

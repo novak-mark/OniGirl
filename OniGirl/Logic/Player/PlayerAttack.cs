@@ -54,7 +54,7 @@ public class PlayerAttack : PlayerState
 
     public override void Update(GameTime gameTime)
     {
-        player.velocity = Vector2.Zero;
+        player.PhysicsBody.Velocity = Vector2.Zero;
 
         
         if(_attackAnimation.PlayOnce(gameTime))
@@ -74,6 +74,7 @@ public class PlayerAttack : PlayerState
             (int)player.width,
             (int)player.height
             );
+            
         }
         else
         {

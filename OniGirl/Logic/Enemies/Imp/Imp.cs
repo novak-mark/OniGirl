@@ -10,6 +10,10 @@ using Microsoft.Xna.Framework.Input;
 public class Imp : Enemy
 {
 
+    const int CHEST_W = 32;
+    const int CHEST_H = 32;
+    
+
     public EnemyState idleState;
     public EnemyState hitState;
 
@@ -45,9 +49,13 @@ public class Imp : Enemy
 
         currentState = idleState;
 
+        PhysicsBody.Update(CHEST_W,CHEST_H);
+
+        HasGravity = false;
+
     } 
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         if(is_dead == false)
         {
@@ -73,6 +81,12 @@ public class Imp : Enemy
         projectiles.Add(p);
         shootCooldown = SHOOT_COOLDOWN_TIME;
     }
+
+    public override void OnHit(Entity other, World world)
+    {
+        
+    }
+
 
     public override void Draw(SpriteBatch batch)
     {

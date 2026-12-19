@@ -10,7 +10,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 
-public class Player
+public class Player : PhysicsEntity
 {
     const int LEG_W = 30;
     const int LEG_H = 8;
@@ -24,15 +24,7 @@ public class Player
 
     private KeyboardState _previousKeyboard;
 
-    public Vector2 velocity;
-  
-
-    public PhysicsBody physicsBody;
-
-    //public PhysicsBody legBody;
-
-    //public Rectangle legBox;        
-    //public Rectangle chestBox;        
+    
     public Rectangle hurtBox;         
 
     public float SPEED = 2f;
@@ -79,7 +71,7 @@ public class Player
     public PlayerHeal healState;
 
     public PlayerHit hitState;
-    public Vector2 position;
+    
 
     public Vector2 playerOrigin;
 
@@ -94,20 +86,17 @@ public class Player
     {
         this.playerAtlas = playerAtlas;
         this._maxHP = HP;
-        this.position = startPosition;
+       
 
         this.groundY = startPosition.Y;
 
-        
-
         this.ScaleFactor = scaleFactor;
 
-        physicsBody = new PhysicsBody
-        {
-            Position = startPosition,
-            Velocity = Vector2.Zero
-        };
-        physicsBody.Update(CHEST_W,CHEST_H);
+
+        PhysicsBody.Position = startPosition;
+        PhysicsBody.Update(CHEST_W,CHEST_H);
+
+     
         
 
 
@@ -139,10 +128,6 @@ public class Player
 
       
 
-        
-        //this.chestBox = new Rectangle((int)startPosition.X, (int) startPosition.Y,CHEST_W,CHEST_H);
-        //this.legBox = new Rectangle((int)startPosition.X, (int) startPosition.Y,LEG_W,LEG_H);
-
         is_dead = false;
         
         
@@ -168,17 +153,22 @@ public class Player
     
         
     }
-    public void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime, World world)
     {
 
         currentState.Update(gameTime);
 
     }
 
-    public void Draw(SpriteBatch batch)
+    public override void Draw(SpriteBatch batch)
     {
         currentState?.Draw(batch,playerEffect); 
          
+    }
+
+    public override void OnHit(Entity other, World world)
+    {
+        Console.WriteLine("hit");
     }
 
     public void TakeDMG(int DMG, float sourceX)

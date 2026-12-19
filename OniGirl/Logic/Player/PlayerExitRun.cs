@@ -50,7 +50,9 @@ public class PlayerExitRun : PlayerState
 
     public override void Update(GameTime gameTime)
     {
-        player.velocity.X = 0;
+       
+
+        player.PhysicsBody.Velocity.X = 0;
 
         if(_runStop.PlayOnce(gameTime))
         {

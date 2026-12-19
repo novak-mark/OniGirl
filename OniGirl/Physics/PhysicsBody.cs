@@ -12,6 +12,8 @@ public class PhysicsBody
     public int Width, Height;
 
     public bool IsOnGround;
+    public bool IsGravity = true;
+   
 
 
     public Rectangle Bounds  => new Rectangle(

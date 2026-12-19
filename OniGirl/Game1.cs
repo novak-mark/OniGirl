@@ -77,6 +77,8 @@ public class Game1 : Game
 
     private Camera2D _camera;
 
+    private World currentObjects;
+
 
    
 
@@ -193,6 +195,16 @@ public class Game1 : Game
         _attackTexture = new Texture2D(GraphicsDevice, 1, 1);
         _attackTexture.SetData(new Color[] { Color.Red });
 
+
+        currentObjects = new World();
+
+        currentObjects.Spawn(_oniGirl);
+        currentObjects.Spawn(_imp);
+        currentObjects.Spawn(_skull);
+        currentObjects.Physics = _physics_world;
+        currentObjects.Player = _oniGirl;
+
+
         
 
     }
@@ -255,7 +267,7 @@ public class Game1 : Game
 
 
 
-        _oniGirl.HandleInput();
+        
 
         
         
@@ -267,48 +279,35 @@ public class Game1 : Game
         }
 
 
-
+        _oniGirl.HandleInput();
         
-        
+        currentObjects.Update(gameTime);
 
-        
-        _oniGirl.physicsBody.Velocity = _oniGirl.velocity;
-        _physics_world.CheckCollision(_oniGirl.physicsBody);    
-        _oniGirl.position = _oniGirl.physicsBody.Position;
-        _oniGirl.velocity = _oniGirl.physicsBody.Velocity;
-
+        /*
+        _oniGirl.PhysicsBody.Velocity = _oniGirl.velocity;
+        _physics_world.TileCollision(_oniGirl.PhysicsBody);    
+        _oniGirl.position = _oniGirl.PhysicsBody.Position;
+        _oniGirl.velocity = _oniGirl.PhysicsBody.Velocity;
+        */
      
-        if (!_oniGirl.physicsBody.IsOnGround && _oniGirl.velocity.Y > 0.5f
+        if (!_oniGirl.PhysicsBody.IsOnGround && _oniGirl.velocity.Y > 0.5f
       && _oniGirl.currentState != _oniGirl.fallJumpState  
       && _oniGirl.currentState != _oniGirl.hitState)
         {
             _oniGirl.SwitchState(_oniGirl.fallJumpState);
         }
 
-
-
-
-        _oniGirl.Update(gameTime);
        
         _camera.Follow(_oniGirl.position);
        
-
-        if(_imp != null)
-        {
-            _imp.Update(gameTime);
-            
-        }
-
-        if(_skull != null)
-        {
-            _skull.Update(gameTime);
-        }
+        
+       
         
 
 
         for (int i = _projectiles.Count - 1; i >= 0; i--)
         {
-            if (_projectiles[i].projectileBounds.Intersects(_oniGirl.physicsBody.Bounds)) 
+            if (_projectiles[i].projectileBounds.Intersects(_oniGirl.PhysicsBody.Bounds)) 
             {
                 _oniGirl.TakeDMG(1,_projectiles[i].position.X);
                 _projectiles.RemoveAt(i);
@@ -432,7 +431,7 @@ public class Game1 : Game
         _spriteBatch.Draw
         (
             _rectTexture,
-            _oniGirl.physicsBody.Bounds,
+            _oniGirl.PhysicsBody.Bounds,
             Color.White
         );
         
