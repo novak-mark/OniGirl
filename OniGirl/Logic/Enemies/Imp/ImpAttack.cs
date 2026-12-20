@@ -27,7 +27,7 @@ public class ImpAttack : EnemyState
        
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         enemy.PhysicsBody.Velocity.X = 0;
         enemy.PhysicsBody.Velocity.Y = 0;

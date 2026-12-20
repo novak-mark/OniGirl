@@ -32,7 +32,7 @@ public class ImpHit : EnemyState
         //Console.WriteLine("Idle State");
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         enemy.PhysicsBody.Velocity.X = 0;
         
@@ -43,7 +43,14 @@ public class ImpHit : EnemyState
         {
             if(enemy is Imp imp)
             {
-                enemy.SwitchState(imp.idleState);    
+                if(enemy.IsDying)
+                {
+                    enemy.SwitchState(imp.deathState);
+                }
+                else
+                {
+                    enemy.SwitchState(imp.idleState);    
+                }
             }
             
         }

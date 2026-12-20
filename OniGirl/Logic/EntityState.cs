@@ -20,7 +20,7 @@ public abstract class EntityState<T>  where T : Entity
 
     public abstract void Enter();
 
-    public abstract void Update(GameTime gameTime);
+    public abstract void Update(GameTime gameTime, World world);
 
 
     public abstract void Draw(SpriteBatch batch,SpriteEffects effects);

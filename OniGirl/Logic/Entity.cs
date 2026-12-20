@@ -13,7 +13,9 @@ public abstract class Entity
 
     public abstract void Update(GameTime gt, World world);
     public abstract void Draw(SpriteBatch batch);
-    public abstract void OnHit(Entity other, World world);
+    public abstract void OnCollisionHit(Entity other, World world);
+
+    public abstract void OnAttackHit(Entity other, World world);
 }
 
 

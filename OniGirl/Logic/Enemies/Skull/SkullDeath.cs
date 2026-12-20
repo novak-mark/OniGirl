@@ -10,6 +10,14 @@ public class SkullDeath : EnemyState
     private AnimatedSprite _deathAnimation;
     public override AnimatedSprite enemyAnimation => _deathAnimation;
 
+
+    private const int KNOCKBACK = 20;
+
+    private const int ActiveStartFrame = 1;
+    private const int ActiveEndFrame   = 4;
+
+
+    private bool _applied = false;
    
 
     public SkullDeath(Enemy enemy) : base(enemy)
@@ -32,17 +40,29 @@ public class SkullDeath : EnemyState
         //Console.WriteLine("Idle State");
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         enemy.PhysicsBody.Velocity.X = 0;
         
         enemy.PhysicsBody.Velocity.Y = 0;
+        
 
+        Player player = world.GetPlayer();
+
+        int current_frame = _deathAnimation.GetCurrentFrame();
+
+        if(_applied == false && current_frame >= ActiveStartFrame && current_frame <= ActiveEndFrame )
+        {
+            player.TakeDMG(2,enemy.PhysicsBody.Position.X,25f);
+            _applied = true;
+            
+        }
         
         if(_deathAnimation.PlayOnce(gameTime))
         {
-            Console.WriteLine("enemy death");
+            
             enemy.is_dead = true;
+            
         }
         
     }

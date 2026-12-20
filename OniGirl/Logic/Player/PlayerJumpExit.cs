@@ -37,7 +37,7 @@ public class PlayerJumpExit : PlayerState
         
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         
 

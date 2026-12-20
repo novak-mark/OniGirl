@@ -11,7 +11,7 @@ public abstract class PlayerState :  EntityState<Player>
    
     public abstract AnimatedSprite playerAnimation {get; }
 
-     public abstract void HandleInput(KeyboardState current, KeyboardState previous, MouseState mouse);
+    public abstract void HandleInput(KeyboardState current, KeyboardState previous, MouseState mouse);
     public override AnimatedSprite entityAnimation => playerAnimation;
 
     

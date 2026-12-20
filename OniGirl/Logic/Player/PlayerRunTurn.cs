@@ -54,7 +54,7 @@ public class PlayerRunTurn : PlayerState
        
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         player.PhysicsBody.Velocity.X = 0;
 

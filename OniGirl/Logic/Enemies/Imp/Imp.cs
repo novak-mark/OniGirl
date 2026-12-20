@@ -61,7 +61,7 @@ public class Imp : Enemy
         {
             float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
             if (shootCooldown > 0f) shootCooldown -= dt;
-            currentState.Update(gameTime);      
+            currentState.Update(gameTime,world);      
         }
         
     }
@@ -82,7 +82,14 @@ public class Imp : Enemy
         shootCooldown = SHOOT_COOLDOWN_TIME;
     }
 
-    public override void OnHit(Entity other, World world)
+    public override void OnAttackHit(Entity other, World world)
+    {
+       Console.WriteLine("imp was hit");
+       this.TakeDmg(1);
+       this.SwitchState(hitState);
+    }
+
+    public override void OnCollisionHit(Entity other, World world)
     {
         
     }

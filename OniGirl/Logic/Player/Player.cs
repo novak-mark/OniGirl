@@ -17,6 +17,8 @@ public class Player : PhysicsEntity
     const int CHEST_W = 42;
     const int CHEST_H = 64;
 
+    private const float KNOCK_X   = 5f;   
+
 
     private int _maxHP;
 
@@ -156,7 +158,7 @@ public class Player : PhysicsEntity
     public override void Update(GameTime gameTime, World world)
     {
 
-        currentState.Update(gameTime);
+        currentState.Update(gameTime,world);
 
     }
 
@@ -166,12 +168,17 @@ public class Player : PhysicsEntity
          
     }
 
-    public override void OnHit(Entity other, World world)
+    public override void OnAttackHit(Entity other, World world)
     {
-        Console.WriteLine("hit");
+        Console.WriteLine("player hit");
     }
 
-    public void TakeDMG(int DMG, float sourceX)
+    public override void OnCollisionHit(Entity other, World world)
+    {
+        
+    }
+
+    public void TakeDMG(int DMG, float sourceX,float force = KNOCK_X)
     {
         currentHP -= DMG;
         if(currentHP <= 0)
@@ -183,7 +190,7 @@ public class Player : PhysicsEntity
         else
         {
             int knock_back_dir = position.X < sourceX ? -1 : 1;
-            hitState.SetKnockback(knock_back_dir);
+            hitState.SetKnockback(knock_back_dir,force);
             SwitchState(hitState);
         }
         

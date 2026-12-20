@@ -13,6 +13,8 @@ public class Skull : Enemy
     public EnemyState idleState;
 
     public EnemyState deathState;
+
+    public EnemyState pursuitState;
     public float SPEED = 2.5f;
 
     // NEW: player + projectile list
@@ -28,6 +30,7 @@ public class Skull : Enemy
     {
         this.idleState = new SkullIdle(this);
         this.deathState = new SkullDeath(this);
+        this.pursuitState = new SkullPursuit(this);
 
         this.targetPlayer = player;
        
@@ -42,11 +45,18 @@ public class Skull : Enemy
     {
         if(is_dead == false)
         {
-            currentState.Update(gameTime);      
+            
+            currentState.Update(gameTime, other);      
         }
         
     }
-    public override void OnHit(Entity other, World world)
+
+    public override void OnAttackHit(Entity other, World world)
+    {
+       Console.WriteLine("skull was hit");
+    }
+
+    public override void OnCollisionHit(Entity other, World world)
     {
         
     }

@@ -55,6 +55,44 @@ public class World
         
     }
 
+    //attack collisions
+
+    public void HasHit(Entity attackingEntity,Rectangle attackBounds)
+    {
+        foreach(var entity in _entities)
+        {
+            //skip the entity that is doing the attack
+            if(entity == attackingEntity)
+            {
+                continue;
+            }
+            
+            
+            if(attackBounds.Intersects(entity.Bounds))
+            {
+                //entity was hit
+                entity.OnAttackHit(attackingEntity,this);
+                break;
+            }
+            
+        }
+    }
+
+    //find the player
+
+    public Player GetPlayer()
+    {
+        foreach(var entity in _entities)
+        {
+            if(entity is Player oniGirl && oniGirl.is_dead == false)
+            {
+                return oniGirl;
+            }
+        }
+        return null;
+    }
+    
+
     void HandleCollisions()
     {
 
@@ -62,11 +100,15 @@ public class World
             for (int j = i + 1; j < _entities.Count; j++)
                 if (_entities[i].Bounds.Intersects(_entities[j].Bounds))
                 {
-                    _entities[i].OnHit(_entities[j], this);
-                    _entities[j].OnHit(_entities[i], this);
+                    _entities[i].OnCollisionHit(_entities[j], this);
+                    _entities[j].OnCollisionHit(_entities[i], this);
                     
                 }
     }
+    public void Draw(SpriteBatch batch)
+{
+    foreach (var e in _entities) e.Draw(batch);
+}
 
     public void Spawn(Entity newEntity)
     {

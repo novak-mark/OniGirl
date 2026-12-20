@@ -39,7 +39,7 @@ public class PlayerHeal : PlayerState
         
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         player.PhysicsBody.Velocity = Vector2.Zero;
         

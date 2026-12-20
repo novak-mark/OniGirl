@@ -49,7 +49,7 @@ public class PlayerRun : PlayerState
        
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         float elapsed = (float)gameTime.ElapsedGameTime.TotalSeconds;
 

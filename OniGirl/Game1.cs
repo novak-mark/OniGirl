@@ -102,7 +102,8 @@ public class Game1 : Game
     private const float GAME_OVER_DELAY = 10f; 
 
 
-
+    private bool _skullsSpawned = false;
+    private bool _skullsSpawned2 = false;
 
     public Game1()
     {
@@ -208,6 +209,15 @@ public class Game1 : Game
         
 
     }
+    private void SpawnSkull(Vector2 position)
+    {
+        currentObjects.Spawn(new Skull(gameAtlas, position, 4, ENEMY_SCALE, _oniGirl));
+    }
+
+    private void SpawnImp(Vector2 position)
+    {
+        currentObjects.Spawn(new Imp(gameAtlas, position, 20, ENEMY_SCALE, _oniGirl, _projectiles));
+    }
 
     protected override void Update(GameTime gameTime)
     {
@@ -272,11 +282,7 @@ public class Game1 : Game
         
         
         
-        if(_imp != null &&_imp.is_dead)
-        {
-            _imp.SwitchState(_imp.deathState);
-            _imp = null;
-        }
+      
 
 
         _oniGirl.HandleInput();
@@ -299,9 +305,22 @@ public class Game1 : Game
 
        
         _camera.Follow(_oniGirl.position);
-       
+
+       Console.WriteLine("X: " + _oniGirl.position.X + "Y: " + _oniGirl.position.Y);
         
-       
+        if (!_skullsSpawned && _oniGirl.position.X >= 847 && _oniGirl.position.Y >= 1952)
+        {
+            SpawnSkull(new Vector2(_oniGirl.position.X + 200, _oniGirl.position.Y));
+            SpawnSkull(new Vector2(_oniGirl.position.X + 300, _oniGirl.position.Y));
+            _skullsSpawned = true;
+        }
+
+        if (!_skullsSpawned2 && _oniGirl.position.X >= 1523 && _oniGirl.position.Y >= 1472)
+        {
+            SpawnSkull(new Vector2(_oniGirl.position.X + 200, _oniGirl.position.Y));
+            SpawnSkull(new Vector2(_oniGirl.position.X + 240, _oniGirl.position.Y));
+            _skullsSpawned2 = true;
+        }
         
 
 
@@ -415,46 +434,38 @@ public class Game1 : Game
         
         if(_oniGirl.currentState is PlayerAttack attack && attack._attackBounds is Rectangle bounds)
         {
+            /*
             _spriteBatch.Draw
             (
                 _attackTexture,
                 bounds,
                 Color.White
             );
+            */
         }
         
        
 
         foreach (var p in _projectiles) p.Draw(_spriteBatch);
 
-        
+        /*
         _spriteBatch.Draw
         (
             _rectTexture,
             _oniGirl.PhysicsBody.Bounds,
             Color.White
         );
-        
-        _oniGirl.Draw(_spriteBatch);
-     
-       
-        
+        */
 
-        if(_skull != null)
-        {
-            _skull.Draw(_spriteBatch);
-        }
 
-        if(_imp != null)
-        {
-            _imp.Draw(_spriteBatch);
-           
-        }
-        
+
+        currentObjects.Draw(_spriteBatch);
+
         if(_fireball != null)
         {
             _fireball.Draw(_spriteBatch);                
         }
+
 
         _spriteBatch.End();
 

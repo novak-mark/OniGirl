@@ -32,7 +32,7 @@ public class PlayerIdle : PlayerState
         Console.WriteLine("Idle State");
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
       
 

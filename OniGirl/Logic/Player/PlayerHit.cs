@@ -17,16 +17,26 @@ public class PlayerHit : PlayerState
     private const float KNOCK_Y   = -4f;    
     private const float FRICTION  = 0.85f;  
 
+    private float _friction;
+
+
+
 
     private int   _knockDir = 1;
     private float _knockX;
+
+    private float _knock_forceX = KNOCK_X;
 
 
     public float Rotation, Scale, Depth;
 
     public Vector2 Origin;
 
-    public void SetKnockback(int dir) => _knockDir = dir;
+    public void SetKnockback(int dir,float force = KNOCK_X)
+    {
+        _knockDir = dir;
+        _knock_forceX = force;
+    }
 
 
     public PlayerHit(Player player) : base(player)
@@ -48,14 +58,14 @@ public class PlayerHit : PlayerState
     {
         Console.WriteLine("Playerhit State");
 
-        _knockX = _knockDir * KNOCK_X;
+        _knockX = _knockDir * _knock_forceX;
        
-        player.PhysicsBody.Velocity.X = _knockDir * KNOCK_X;
+        player.PhysicsBody.Velocity.X = _knockDir * _knock_forceX;
         player.PhysicsBody.Velocity.Y = KNOCK_Y;
         
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         _knockX *= FRICTION;
         if (MathF.Abs(_knockX) < 0.1f) 

@@ -52,7 +52,7 @@ public class PlayerAttack : PlayerState
         
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         player.PhysicsBody.Velocity = Vector2.Zero;
 
@@ -74,6 +74,11 @@ public class PlayerAttack : PlayerState
             (int)player.width,
             (int)player.height
             );
+
+            //check if attackbox interesects with anyhitbox:
+            world.HasHit(player,(Rectangle)_attackBounds);
+
+
             
         }
         else

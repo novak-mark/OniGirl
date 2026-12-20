@@ -11,6 +11,8 @@ public class SkullIdle : EnemyState
     private AnimatedSprite _idleAnimation;
     public override AnimatedSprite enemyAnimation => _idleAnimation;
 
+
+     private const float IN_RANGE = 200f;
    
 
     public SkullIdle(Enemy enemy) : base(enemy)
@@ -33,15 +35,30 @@ public class SkullIdle : EnemyState
         //Console.WriteLine("Idle State");
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         enemy.PhysicsBody.Velocity.X = 0;
         
         enemy.PhysicsBody.Velocity.Y = 0;
 
        
+        //get the distance to the player
+
+        Player player = world.GetPlayer();
+
+        Vector2 toPlayer = enemy.position - player.position;
+        float distance = toPlayer.Length();
+
+        if(distance < IN_RANGE)
+        {
+            var skull = (Skull)enemy;
+            enemy.SwitchState(skull.pursuitState);
+        }
+        
         _idleAnimation.Update(gameTime);
 
+
+        
         
       
 

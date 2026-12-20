@@ -41,7 +41,7 @@ public class PlayerWalk : PlayerState
         Console.WriteLine("Walk State");
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         float elapsed = (float)gameTime.ElapsedGameTime.TotalSeconds;
        

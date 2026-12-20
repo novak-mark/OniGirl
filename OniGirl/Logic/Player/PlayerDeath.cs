@@ -32,7 +32,7 @@ public class PlayerDeath : PlayerState
         Console.WriteLine("death State");
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         player.PhysicsBody.Velocity.X = 0;
         

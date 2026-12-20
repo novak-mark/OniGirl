@@ -24,6 +24,7 @@ public abstract class Enemy : PhysicsEntity
 
     public SpriteEffects Effect;
 
+    public bool IsDying;
     public bool is_dead;
 
     public float ScaleFactor {get; set;}
@@ -55,11 +56,16 @@ public abstract class Enemy : PhysicsEntity
 
     public void TakeDmg(int DMG)
     {
+        if (is_dead || IsDying)
+        {
+            return;   
+        }
         currentHP -= DMG;
         if(currentHP <= 0)
         {
+            //for death animation
+            IsDying = true;
             
-            is_dead = true;
         }
     }
 

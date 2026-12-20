@@ -32,7 +32,7 @@ public class ImpDeath : EnemyState
         //Console.WriteLine("Idle State");
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Update(GameTime gameTime,World world)
     {
         enemy.PhysicsBody.Velocity.X = 0;
         
@@ -42,6 +42,7 @@ public class ImpDeath : EnemyState
         if(_deathAnimation.PlayOnce(gameTime))
         {
             Console.WriteLine("enemy death");
+            
             enemy.is_dead = true;
         }
         
