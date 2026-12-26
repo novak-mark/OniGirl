@@ -13,7 +13,7 @@ public class SkullPursuit : EnemyState
     private const float EXPLODE_DISTANCE = 20f;
     public override AnimatedSprite enemyAnimation => _idleAnimation;
 
-    private bool _fired;
+
 
     public SkullPursuit(Enemy enemy) : base(enemy)
     {
@@ -27,7 +27,7 @@ public class SkullPursuit : EnemyState
 
     public override void Enter()
     {
-        _fired = false;
+       
        
     }
 

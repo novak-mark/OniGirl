@@ -106,9 +106,9 @@ public class World
                 }
     }
     public void Draw(SpriteBatch batch)
-{
-    foreach (var e in _entities) e.Draw(batch);
-}
+    {
+        foreach (var e in _entities) e.Draw(batch);
+    }
 
     public void Spawn(Entity newEntity)
     {

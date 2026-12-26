@@ -17,6 +17,8 @@ public class Game1 : Game
 
     private Skull _skull;
 
+    private Boss _boss;
+
     private Texture2D _backgroundFrontLayer;
 
     private Texture2D _backgroundMiddleLayer;
@@ -93,6 +95,8 @@ public class Game1 : Game
     private Vector2 IMP_POSITION = new Vector2(1400,850);
     private Vector2 SKULL_POSITION = new Vector2(800,1460);
 
+    private Vector2 BOSS_POSITION = new Vector2(1200,850);
+
     private Vector2 PROJECTILE_START = new Vector2(1700,1260);
 
     private float PLAYER_SCALE = 1.3f;
@@ -149,10 +153,10 @@ public class Game1 : Game
         
         //load tileData:
 
-        TileLayer fg = TileMap.LoadCSV("Content/Data/Levels/Level0/level0_FrontLayer.csv");
-        TileLayer bg = TileMap.LoadCSV("Content/Data/Levels/Level0/level0_BgLayer.csv");
-        TileLayer mg = TileMap.LoadCSV("Content/Data/Levels/Level0/level0_MiddleLayer.csv");
-        TileLayer collisionLayer = TileMap.LoadCSV("Content/Data/Levels/Level0/level0_collisionLayer.csv");
+        TileLayer fg = TileMap.LoadCSV("Content/Data/Levels/BossLevel/boss_level_fgLayer.csv");
+        TileLayer bg = TileMap.LoadCSV("Content/Data/Levels/BossLevel/boss_level_bgLayer.csv");
+        TileLayer mg = TileMap.LoadCSV("Content/Data/Levels/BossLevel/boss_level_mgLayer.csv");
+        TileLayer collisionLayer = TileMap.LoadCSV("Content/Data/Levels/BossLevel/boss_level_collisionLayer.csv");
         
         _tileMg = TileMap.CreateFromCSV(Content,"Content/tilemap.xml",mg);
         _tileFg = TileMap.CreateFromCSV(Content,"Content/tilemap.xml",fg);
@@ -187,6 +191,8 @@ public class Game1 : Game
 
         _skull = new Skull(gameAtlas,SKULL_POSITION,4,ENEMY_SCALE,_oniGirl);
 
+        _boss = new Boss(gameAtlas,BOSS_POSITION,100,ENEMY_SCALE,_oniGirl);
+
         _playerHit = false;
 
         //for debuging collision
@@ -200,8 +206,9 @@ public class Game1 : Game
         currentObjects = new World();
 
         currentObjects.Spawn(_oniGirl);
-        currentObjects.Spawn(_imp);
-        currentObjects.Spawn(_skull);
+        currentObjects.Spawn(_boss);
+        //currentObjects.Spawn(_imp);
+        //currentObjects.Spawn(_skull);
         currentObjects.Physics = _physics_world;
         currentObjects.Player = _oniGirl;
 
@@ -242,24 +249,7 @@ public class Game1 : Game
         */
 
         
-        if(_imp != null)
-        {
-            _impBounds = new Rectangle
-            (
-               (int)(_imp.position.X - (_imp.width / 2f)),
-               (int)(_imp.position.Y - (_imp.height / 2f)),
-               (int)_imp.width,
-               (int)_imp.height
-            );
 
-            _enemyBoundingBox = new Rectangle
-            (
-                (int)(_imp.position.X - (_imp.width / 2f)),
-                (int)(_imp.position.Y - (_imp.height / 2f)),
-                _imp.width,
-                _imp.height
-            );
-        }
 
 
 
@@ -306,23 +296,7 @@ public class Game1 : Game
        
         _camera.Follow(_oniGirl.position);
 
-       Console.WriteLine("X: " + _oniGirl.position.X + "Y: " + _oniGirl.position.Y);
-        
-        if (!_skullsSpawned && _oniGirl.position.X >= 847 && _oniGirl.position.Y >= 1952)
-        {
-            SpawnSkull(new Vector2(_oniGirl.position.X + 200, _oniGirl.position.Y));
-            SpawnSkull(new Vector2(_oniGirl.position.X + 300, _oniGirl.position.Y));
-            _skullsSpawned = true;
-        }
-
-        if (!_skullsSpawned2 && _oniGirl.position.X >= 1523 && _oniGirl.position.Y >= 1472)
-        {
-            SpawnSkull(new Vector2(_oniGirl.position.X + 200, _oniGirl.position.Y));
-            SpawnSkull(new Vector2(_oniGirl.position.X + 240, _oniGirl.position.Y));
-            _skullsSpawned2 = true;
-        }
-        
-
+    
 
         for (int i = _projectiles.Count - 1; i >= 0; i--)
         {
@@ -429,8 +403,9 @@ public class Game1 : Game
        // _tileCollisions.Draw(_spriteBatch);
 
        _tileFg.Draw(_spriteBatch);
-       _tileMg.Draw(_spriteBatch);
        _tileBg.Draw(_spriteBatch);
+       _tileMg.Draw(_spriteBatch);
+       
         
         if(_oniGirl.currentState is PlayerAttack attack && attack._attackBounds is Rectangle bounds)
         {
@@ -452,10 +427,18 @@ public class Game1 : Game
         _spriteBatch.Draw
         (
             _rectTexture,
+            _boss.PhysicsBody.Bounds,
+            Color.White
+        );
+
+        _spriteBatch.Draw
+        (
+            _rectTexture,
             _oniGirl.PhysicsBody.Bounds,
             Color.White
         );
         */
+        
 
 
 

@@ -48,7 +48,7 @@ public class Imp : Enemy
         this.projectiles = projectiles;
 
         currentState = idleState;
-
+        PhysicsBody.Position = startPosition;
         PhysicsBody.Update(CHEST_W,CHEST_H);
 
         HasGravity = false;

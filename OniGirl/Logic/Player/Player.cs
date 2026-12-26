@@ -171,6 +171,7 @@ public class Player : PhysicsEntity
     public override void OnAttackHit(Entity other, World world)
     {
         Console.WriteLine("player hit");
+        TakeDMG(1,other.position.X,30);
     }
 
     public override void OnCollisionHit(Entity other, World world)

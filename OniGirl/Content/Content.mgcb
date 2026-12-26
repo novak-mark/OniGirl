@@ -13,6 +13,18 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin Data/Levels/BossLevel/boss_level_bgLayer.csv
+/copy:Data/Levels/BossLevel/boss_level_bgLayer.csv
+
+#begin Data/Levels/BossLevel/boss_level_collisionLayer.csv
+/copy:Data/Levels/BossLevel/boss_level_collisionLayer.csv
+
+#begin Data/Levels/BossLevel/boss_level_fgLayer.csv
+/copy:Data/Levels/BossLevel/boss_level_fgLayer.csv
+
+#begin Data/Levels/BossLevel/boss_level_mgLayer.csv
+/copy:Data/Levels/BossLevel/boss_level_mgLayer.csv
+
 #begin Data/Levels/Level0/level0_BgLayer.csv
 /copy:Data/Levels/Level0/level0_BgLayer.csv
 

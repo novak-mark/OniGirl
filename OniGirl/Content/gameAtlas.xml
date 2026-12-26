@@ -35,6 +35,80 @@
         <Region name="skulldeath-7"  x="2240" y="896" width="64" height="64" />
 
 
+        <Region name="bossidle-1"   x="0"    y="692"  width="140" height="93" />
+        <Region name="bossidle-2"   x="140"  y="692"  width="140" height="93" />
+        <Region name="bossidle-3"   x="280"  y="692"  width="140" height="93" />
+        <Region name="bossidle-4"   x="420"  y="692"  width="140" height="93" />
+        <Region name="bossidle-5"   x="560"  y="692"  width="140" height="93" />
+        <Region name="bossidle-6"   x="700"  y="692"  width="140" height="93" />
+        <Region name="bossidle-7"   x="840"  y="692"  width="140" height="93" />
+        <Region name="bossidle-8"   x="980"  y="692"  width="140" height="93" />
+
+        <Region name="bosswalk-1"   x="0"    y="785"  width="140" height="93" />
+        <Region name="bosswalk-2"   x="140"  y="785"  width="140" height="93" />
+        <Region name="bosswalk-3"   x="280"  y="785"  width="140" height="93" />
+        <Region name="bosswalk-4"   x="420"  y="785"  width="140" height="93" />
+        <Region name="bosswalk-5"   x="560"  y="785"  width="140" height="93" />
+        <Region name="bosswalk-6"   x="700"  y="785"  width="140" height="93" />
+        <Region name="bosswalk-7"   x="840"  y="785"  width="140" height="93" />
+        <Region name="bosswalk-8"   x="980"  y="785"  width="140" height="93" />
+
+        <Region name="bossattack-1"  x="0"    y="878"  width="140" height="93" />
+        <Region name="bossattack-2"  x="140"  y="878"  width="140" height="93" />
+        <Region name="bossattack-3"  x="280"  y="878"  width="140" height="93" />
+        <Region name="bossattack-4"  x="420"  y="878"  width="140" height="93" />
+        <Region name="bossattack-5"  x="560"  y="878"  width="140" height="93" />
+        <Region name="bossattack-6"  x="700"  y="878"  width="140" height="93" />
+        <Region name="bossattack-7"  x="840"  y="878"  width="140" height="93" />
+        <Region name="bossattack-8"  x="980"  y="878"  width="140" height="93" />
+        <Region name="bossattack-9"  x="0"    y="971"  width="140" height="93" />
+        <Region name="bossattack-10" x="140"  y="971"  width="140" height="93" />
+
+
+        <Region name="bosshurt-1"   x="280"  y="971"  width="140" height="93" />
+        <Region name="bosshurt-2"   x="420"  y="971"  width="140" height="93" />
+        <Region name="bosshurt-3"   x="560"  y="971"  width="140" height="93" />
+
+        <Region name="bossdeath-1"  x="700"  y="971"   width="140" height="93" />
+        <Region name="bossdeath-2"  x="840"  y="971"   width="140" height="93" />
+        <Region name="bossdeath-3"  x="980"  y="971"   width="140" height="93" />
+        <Region name="bossdeath-4"  x="0"  y="1064"  width="140" height="93" />
+        <Region name="bossdeath-5"  x="140" y="1064"  width="140" height="93" />
+        <Region name="bossdeath-6"  x="280" y="1064"  width="140" height="93" />
+        <Region name="bossdeath-7"  x="420" y="1064"  width="140" height="93" />
+        <Region name="bossdeath-8"  x="560" y="1064"  width="140" height="93" />
+        <Region name="bossdeath-9"  x="700" y="1064"  width="140" height="93" />
+        <Region name="bossdeath-10" x="840" y="1064"  width="140" height="93" />
+
+
+        <Region name="bosscast-1"   x="980"  y="1064" width="140" height="93" />
+        <Region name="bosscast-2"   x="0"    y="1157" width="140" height="93" />
+        <Region name="bosscast-3"   x="140"  y="1157" width="140" height="93" />
+        <Region name="bosscast-4"   x="280"  y="1157" width="140" height="93" />
+        <Region name="bosscast-5"   x="420"  y="1157" width="140" height="93" />
+        <Region name="bosscast-6"   x="560"  y="1157" width="140" height="93" />
+        <Region name="bosscast-7"   x="700"  y="1157" width="140" height="93" />
+        <Region name="bosscast-8"   x="840"  y="1157" width="140" height="93" />
+        <Region name="bosscast-9"   x="980"  y="1157" width="140" height="93" />
+
+
+        <Region name="bossspell-1"  x="0"    y="1250" width="140" height="93" />
+        <Region name="bossspell-2"  x="140"  y="1250" width="140" height="93" />
+        <Region name="bossspell-3"  x="280"  y="1250" width="140" height="93" />
+        <Region name="bossspell-4"  x="420"  y="1250" width="140" height="93" />
+        <Region name="bossspell-5"  x="560"  y="1250" width="140" height="93" />
+        <Region name="bossspell-6"  x="700"  y="1250" width="140" height="93" />
+        <Region name="bossspell-7"  x="840"  y="1250" width="140" height="93" />
+        <Region name="bossspell-8"  x="980"  y="1250" width="140" height="93" />
+        <Region name="bossspell-9"  x="0"    y="1343" width="140" height="93" />
+        <Region name="bossspell-10" x="140"  y="1343" width="140" height="93" />
+        <Region name="bossspell-11" x="280"  y="1343" width="140" height="93" />
+        <Region name="bossspell-12" x="420"  y="1343" width="140" height="93" />
+        <Region name="bossspell-13" x="560"  y="1343" width="140" height="93" />
+        <Region name="bossspell-14" x="700"  y="1343" width="140" height="93" />
+        <Region name="bossspell-15" x="840"  y="1343" width="140" height="93" />
+        <Region name="bossspell-16" x="980"  y="1343" width="140" height="93" />
+
         <Region name="fireball"    x="0"    y="384"   width="48"  height="32" />
 
         <Region name="heart"       x="0"    y="576"   width="32"  height="32"/>
@@ -51,12 +125,14 @@
             <Frame region="impidle-3"/>
             <Frame region="impidle-4"/>
         </Animation>
+
         <Animation name="imphit" delay="70">
             <Frame region="imphit-1"/>
             <Frame region="imphit-2"/>
             <Frame region="imphit-3"/>
             <Frame region="imphit-4"/>
         </Animation>
+
         <Animation name="impdeath" delay="70">
             <Frame region="impdeath-1"/>
             <Frame region="impdeath-2"/>
@@ -66,6 +142,7 @@
             <Frame region="impdeath-6"/>
             <Frame region="impdeath-7"/>
         </Animation>
+
         <Animation name="skullidle" delay="70">
             <Frame region="skullidle-1"/>
             <Frame region="skullidle-2"/>
@@ -73,6 +150,7 @@
             <Frame region="skullidle-4"/>
             <Frame region="skullidle-5"/>
         </Animation>
+
         <Animation name="skulldeath" delay="100">
             <Frame region="skulldeath-1"/>
             <Frame region="skulldeath-2"/>
@@ -81,6 +159,91 @@
             <Frame region="skulldeath-5"/>
             <Frame region="skulldeath-6"/>
             <Frame region="skulldeath-7"/>
+        </Animation>
+
+        <Animation name="bossidle" delay="100">
+            <Frame region="bossidle-1"/>
+            <Frame region="bossidle-2"/>
+            <Frame region="bossidle-3"/>
+            <Frame region="bossidle-4"/>
+            <Frame region="bossidle-5"/>
+            <Frame region="bossidle-6"/>
+            <Frame region="bossidle-7"/>
+            <Frame region="bossidle-8"/>
+        </Animation>
+
+        <Animation name="bosswalk" delay="100">
+            <Frame region="bosswalk-1"/>
+            <Frame region="bosswalk-2"/>
+            <Frame region="bosswalk-3"/>
+            <Frame region="bosswalk-4"/>
+            <Frame region="bosswalk-5"/>
+            <Frame region="bosswalk-6"/>
+            <Frame region="bosswalk-7"/>
+            <Frame region="bosswalk-8"/>
+        </Animation>
+
+        <Animation name="bossattack" delay="100">
+            <Frame region="bossattack-1"/>
+            <Frame region="bossattack-2"/>
+            <Frame region="bossattack-3"/>
+            <Frame region="bossattack-4"/>
+            <Frame region="bossattack-5"/>
+            <Frame region="bossattack-6"/>
+            <Frame region="bossattack-7"/>
+            <Frame region="bossattack-8"/>
+            <Frame region="bossattack-9"/>
+            <Frame region="bossattack-10"/>
+        </Animation>
+
+        <Animation name="bosshurt" delay="100">
+            <Frame region="bosshurt-1"/>
+            <Frame region="bosshurt-2"/>
+            <Frame region="bosshurt-3"/>
+        </Animation>
+
+        <Animation name="bossdeath" delay="100">
+            <Frame region="bossdeath-1"/>
+            <Frame region="bossdeath-2"/>
+            <Frame region="bossdeath-3"/>
+            <Frame region="bossdeath-4"/>
+            <Frame region="bossdeath-5"/>
+            <Frame region="bossdeath-6"/>
+            <Frame region="bossdeath-7"/>
+            <Frame region="bossdeath-8"/>
+            <Frame region="bossdeath-9"/>
+            <Frame region="bossdeath-10"/>
+        </Animation>
+
+        <Animation name="bosscast" delay="100">
+            <Frame region="bosscast-1"/>
+            <Frame region="bosscast-2"/>
+            <Frame region="bosscast-3"/>
+            <Frame region="bosscast-4"/>
+            <Frame region="bosscast-5"/>
+            <Frame region="bosscast-6"/>
+            <Frame region="bosscast-7"/>
+            <Frame region="bosscast-8"/>
+            <Frame region="bosscast-9"/>
+        </Animation>
+
+        <Animation name="bossspell" delay="100">
+            <Frame region="bossspell-1"/>
+            <Frame region="bossspell-2"/>
+            <Frame region="bossspell-3"/>
+            <Frame region="bossspell-4"/>
+            <Frame region="bossspell-5"/>
+            <Frame region="bossspell-6"/>
+            <Frame region="bossspell-7"/>
+            <Frame region="bossspell-8"/>
+            <Frame region="bossspell-9"/>
+            <Frame region="bossspell-10"/>
+            <Frame region="bossspell-11"/>
+            <Frame region="bossspell-12"/>
+            <Frame region="bossspell-13"/>
+            <Frame region="bossspell-14"/>
+            <Frame region="bossspell-15"/>
+            <Frame region="bossspell-16"/>
         </Animation>
     </Animations>
 </TextureAtlas>

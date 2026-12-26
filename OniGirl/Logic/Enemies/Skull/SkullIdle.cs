@@ -12,7 +12,7 @@ public class SkullIdle : EnemyState
     public override AnimatedSprite enemyAnimation => _idleAnimation;
 
 
-     private const float IN_RANGE = 200f;
+    private const float IN_RANGE = 200f;
    
 
     public SkullIdle(Enemy enemy) : base(enemy)
