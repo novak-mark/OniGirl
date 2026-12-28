@@ -38,6 +38,7 @@ public class ImpAttack : EnemyState
         if (!_fired && _attackAnimation.GetCurrentFrame() >= 2) 
         {
             ((Imp)enemy).FireProjectile();
+            
             _fired = true;
         }
 

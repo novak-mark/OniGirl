@@ -27,7 +27,7 @@ public class Imp : Enemy
     public List<Projectile> projectiles;
 
     public float shootCooldown = 0f;
-    public const float SHOOT_COOLDOWN_TIME = 14f;   // seconds between shots
+    public const float SHOOT_COOLDOWN_TIME = 5f;   // seconds between shots
     public const float ATTACK_RANGE = 800f;         // pixels
 
     public const int PROJECTILE_OFFSET = 100;
@@ -76,10 +76,13 @@ public class Imp : Enemy
     {
         
         int dir = (targetPlayer.position.X < position.X) ? -1 : 1;
-        Vector2 projectilePosition = new Vector2(position.X - PROJECTILE_OFFSET,position.Y);
+        direction = dir;
+        Vector2 projectilePosition = new Vector2(position.X + dir * PROJECTILE_OFFSET,position.Y);
         var p = new Projectile(gameAtlas, projectilePosition, dir);
         projectiles.Add(p);
         shootCooldown = SHOOT_COOLDOWN_TIME;
+        
+        Console.WriteLine($"imp={position.X}  player={targetPlayer.position.X}  spawn={projectilePosition.X}  dir={dir}");
     }
 
     public override void OnAttackHit(Entity other, World world)

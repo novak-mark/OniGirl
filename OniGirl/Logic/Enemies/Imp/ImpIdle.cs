@@ -39,7 +39,7 @@ public class ImpIdle : EnemyState
         
         enemy.PhysicsBody.Velocity.Y = 0;
 
-       
+        
         _idleAnimation.Update(gameTime);
 
         var imp = (Imp)enemy;

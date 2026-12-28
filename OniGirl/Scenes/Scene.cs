@@ -8,7 +8,9 @@ using Microsoft.Xna.Framework.Input;
 
 public interface IScene
 {
-    void LoadContent(ContentManager content, GraphicsDevice gd);
+    void Load();
     void Update(GameTime gt);
     void Draw(SpriteBatch b);
+
+    
 }
