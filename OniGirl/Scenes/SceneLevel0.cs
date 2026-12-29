@@ -131,6 +131,8 @@ public class SceneLevel0 : IScene
         _oniGirl.HandleInput();
         sceneObjects.Update(gt);
 
+        GameGlobals.IsPlayerDead = _oniGirl.is_dead;
+
         if (!_oniGirl.PhysicsBody.IsOnGround && _oniGirl.velocity.Y > 0.5f
       && _oniGirl.currentState != _oniGirl.fallJumpState  
       && _oniGirl.currentState != _oniGirl.hitState)

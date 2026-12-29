@@ -89,15 +89,22 @@ public class PhysicsWorld
 
         foreach(var tile in hitTiles)
         {
-            if(body.Velocity.X > 0)
+            if(tile.tileID == 2)
             {
-                body.Position.X = tile.rect.Left - body.Width / 2f;
-                collisionType.Right = true;
+                collisionType.Trap = true;
             }
-            else if (body.Velocity.X < 0)
-            {
-                body.Position.X = tile.rect.Right + body.Width / 2f;
-                collisionType.Left = true;
+            else
+            { 
+                if(body.Velocity.X > 0)
+                {
+                    body.Position.X = tile.rect.Left - body.Width / 2f;
+                    collisionType.Right = true;
+                }
+                else if (body.Velocity.X < 0)
+                {
+                    body.Position.X = tile.rect.Right + body.Width / 2f;
+                    collisionType.Left = true;
+                }
             }
         }
 
@@ -116,6 +123,7 @@ public class PhysicsWorld
             if(tile.tileID == 2)
             {
                 //Console.WriteLine("hit spike");
+                collisionType.Trap = true;
                 
             }
             //wall detection

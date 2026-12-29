@@ -40,7 +40,7 @@ public class Button : Component
         this._texture = texture;
         this._font = font;
 
-        PenColour = Color.White;
+        PenColour = Color.Black;
     }
 
     public override void Draw(SpriteBatch spriteBatch)
@@ -55,10 +55,11 @@ public class Button : Component
 
         if(!string.IsNullOrEmpty(ButtonText))
         {
-            float centerX = (ButtonRect.X + (ButtonRect.Width / 2)) - (_font.MeasureString(ButtonText).X); 
-            float centerY = (ButtonRect.Y + (ButtonRect.Height / 2)) - (_font.MeasureString(ButtonText).Y); 
+            Vector2 textSize = _font.MeasureString(ButtonText);
+            float centerX = ButtonRect.X + (ButtonRect.Width  - textSize.X) / 2f; 
+            float centerY = ButtonRect.Y + (ButtonRect.Height - textSize.Y) / 2f; 
 
-            spriteBatch.DrawString(_font,ButtonText,new Vector2(centerX,centerY),PenColour);
+            spriteBatch.DrawString(_font,ButtonText,new Vector2((int)centerX,(int)centerY),PenColour);
         }
     }
 

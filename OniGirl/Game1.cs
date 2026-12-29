@@ -15,6 +15,10 @@ public class Game1 : Game
 
     private SceneManager sceneManager;
 
+    private PauseMenu _pauseMenu;
+
+    private DeathScreen _deathMenu;
+
     private Texture2D _rectTexture;
 
     private Texture2D _attackTexture;
@@ -29,7 +33,9 @@ public class Game1 : Game
     private TextureAtlas playerAtlas;
     private TextureAtlas gameAtlas;
 
-        
+    private KeyboardState _previousKeyboard;
+
+    private KeyboardState _currentKeyboard;
 
     private List<Projectile> _projectiles = new();
 
@@ -77,8 +83,14 @@ public class Game1 : Game
     
         playerAtlas = TextureAtlas.ReadFromFile(Content, "Content/playeratlas.xml");
         gameAtlas = TextureAtlas.ReadFromFile(Content,"Content/gameAtlas.xml");
+        
+        //scenes:
+        _pauseMenu = new PauseMenu(Content,sceneManager,Exit,GraphicsDevice.PresentationParameters.BackBufferWidth,GraphicsDevice.PresentationParameters.BackBufferHeight);
 
-        sceneManager.AddScene(new StartMenu(Content,sceneManager,GraphicsDevice.Viewport,Exit));
+        _deathMenu = new DeathScreen(Content,sceneManager,Exit,GraphicsDevice.PresentationParameters.BackBufferWidth,GraphicsDevice.PresentationParameters.BackBufferHeight);
+
+
+        sceneManager.AddScene(new StartMenu(Content,sceneManager,GraphicsDevice.Viewport,Exit,GraphicsDevice.PresentationParameters.BackBufferWidth,GraphicsDevice.PresentationParameters.BackBufferHeight));
         
         //load tileData:
         /*
@@ -102,17 +114,28 @@ public class Game1 : Game
 
     protected override void Update(GameTime gameTime)
     {
+        
+        _currentKeyboard = Keyboard.GetState();
+        
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
-      
+
+
+    
+        if(_currentKeyboard.IsKeyDown(Keys.Tab) && _previousKeyboard.IsKeyUp(Keys.Tab) && sceneManager.GetCurrentScene() is SceneLevel0)
+        {
+            GameGlobals.Paused = !GameGlobals.Paused;
+        }
+
+        if(GameGlobals.IsPlayerDead)
+        {
+            _deathMenu.Update(gameTime);
+        }
+    
+
+        _previousKeyboard = _currentKeyboard;
         
-       
-        Rectangle screenBounds = new Rectangle(
-            0,
-            0,
-            GraphicsDevice.PresentationParameters.BackBufferWidth,
-            GraphicsDevice.PresentationParameters.BackBufferHeight
-        );
+        
         /*
          _playerBounds = new Rectangle(
             (int)(_oniGirl.position.X - (_oniGirl.width / 2f)),
@@ -123,8 +146,17 @@ public class Game1 : Game
         */
 
      
-        
-        sceneManager.GetCurrentScene().Update(gameTime);
+
+        if(GameGlobals.Paused)
+        {  
+            _pauseMenu.Update(gameTime); 
+            
+        }
+        else
+        {
+            sceneManager.GetCurrentScene().Update(gameTime);
+        }
+     
 
         /*
         _oniGirl.PhysicsBody.Velocity = _oniGirl.velocity;
@@ -172,10 +204,19 @@ public class Game1 : Game
     {
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
-
- 
-    
         sceneManager.GetCurrentScene().Draw(_spriteBatch);
+
+        if (GameGlobals.Paused)
+        {
+            _pauseMenu.Draw(_spriteBatch);
+        }
+
+        if(GameGlobals.IsPlayerDead)
+        {
+            _deathMenu.Draw(_spriteBatch);
+        }
+        
+       
 
  
         

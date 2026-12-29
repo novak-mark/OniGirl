@@ -9,6 +9,10 @@ using System;
 public class StartMenu : IScene
 {
 
+    public Vector2 centerScreen;
+
+    public Vector2 origin;
+
     private ContentManager contentManager;
 
     private Viewport _viewport;
@@ -21,40 +25,66 @@ public class StartMenu : IScene
 
     private TextureAtlas gameAtlas;
 
+    private SpriteFont _font;
+
+    private string _titleText;
+
+    private int _screenWidth;
+
+    private int _screenHeight;
+
     private List<Component> buttons;
 
     private Action _exitGame;
 
+    
+
+
 
 
     
-    public StartMenu(ContentManager contentManager,SceneManager sceneManager,Viewport viewport, Action exitGame)
+    public StartMenu(ContentManager contentManager,SceneManager sceneManager,Viewport viewport, Action exitGame,int screenWidth, int screenHeight)
     {
         this.contentManager = contentManager;
         this.sceneManager = sceneManager;
         this._viewport = viewport;
         this._exitGame = exitGame;
+        this._screenWidth = screenWidth;
+        this._screenHeight = screenHeight;
 
         this.playerAtlas = TextureAtlas.ReadFromFile(contentManager, "Content/playeratlas.xml");
         this.gameAtlas = TextureAtlas.ReadFromFile(contentManager,"Content/gameAtlas.xml");
 
+        centerScreen= new Vector2(
+            _screenWidth,
+            _screenHeight
+        ) * 0.5f;
+
+        
+        _titleText = "OniGirl";
 
         //buttons
-        Texture2D buttonTexture = contentManager.Load<Texture2D>("Sprites/buttonStock1");
-        SpriteFont buttonFont = contentManager.Load<SpriteFont>("Fonts/Silver");
+        Texture2D buttonTexture = contentManager.Load<Texture2D>("Sprites/round_button_normal");
+        _font = contentManager.Load<SpriteFont>("Fonts/Silver");
 
-        Button startButton = new Button(buttonTexture,buttonFont)
+        Vector2 textSize = _font.MeasureString(_titleText);
+
+        origin = textSize * 0.5f;
+        Vector2 buttonPos = centerScreen - new Vector2(buttonTexture.Width, buttonTexture.Height) / 2f;
+
+
+        Button startButton = new Button(buttonTexture,_font)
         {
-            Position = new Vector2(640,300),
+            Position = buttonPos,
             ButtonText = "Start game"
 
         };
 
         startButton.Click += StartButton_Click;
 
-        Button quitButton = new Button(buttonTexture,buttonFont)
+        Button quitButton = new Button(buttonTexture,_font)
         {
-            Position = new Vector2(640,450),
+            Position = buttonPos + new Vector2(0,60),
             ButtonText = "Quit"
 
         };
@@ -101,7 +131,19 @@ public class StartMenu : IScene
 
         spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
-        foreach(var button in buttons)
+        spriteBatch.DrawString(
+            _font,                   // font
+            _titleText,                // text
+            centerScreen - new Vector2(0,60),               // position
+            Color.White,            // color
+            0.0f,                   // rotation
+            origin,                 // origin
+            1.0f,                   // scale
+            SpriteEffects.None,     // effects
+            0.0f                    // layerDepth
+        );
+
+        foreach (var button in buttons)
         {
             button.Draw(spriteBatch);
         }

@@ -23,7 +23,15 @@ public class World
             //tile collision:
             if(entity is PhysicsEntity physicsEnttiy)
             {
-                Physics.TileCollision(physicsEnttiy.PhysicsBody);
+                CollisionType currentCollisions = Physics.TileCollision(physicsEnttiy.PhysicsBody);
+                if(currentCollisions.Trap)
+                {
+                    if(entity is Player playerEntity)
+                    {
+                        playerEntity.TakeDMG(1,-playerEntity.position.X,50);
+                        break;
+                    }
+                }
             }
 
         }

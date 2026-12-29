@@ -150,7 +150,7 @@ public class Player : PhysicsEntity
         _currentKeyboard = Keyboard.GetState();
 
         MouseState mouse = Mouse.GetState();
-
+      
         currentState.HandleInput(_currentKeyboard,_previousKeyboard,mouse);
     
         
