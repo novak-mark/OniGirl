@@ -35,19 +35,22 @@ public class DeathScreen : IScene
 
     private Action _exitGame;
 
-    
-
-
-
+    private Action _restartGame;
 
     
-    public DeathScreen(ContentManager contentManager,SceneManager sceneManager, Action exitGame,int screenWidth, int screenHeight)
+
+
+
+
+    
+    public DeathScreen(ContentManager contentManager,SceneManager sceneManager, Action exitGame,int screenWidth, int screenHeight,Action resetGame)
     {
         this.contentManager = contentManager;
         this.sceneManager = sceneManager;
         this._exitGame = exitGame;
         this._screenWidth = screenWidth;
         this._screenHeight = screenHeight;
+        this._restartGame = resetGame;
 
      
 
@@ -104,14 +107,19 @@ public class DeathScreen : IScene
         };
     }
 
+
+
     public void RetryButton_Click(object sender, System.EventArgs e )
     {
-        
+        //restart the game 
+        _restartGame();
+
     }
 
     public void MainMenuButton_Click(object sender, System.EventArgs e)
     {
         GameGlobals.Paused = false;
+        GameGlobals.IsPlayerDead = false;
         sceneManager.Remove();
         
     }

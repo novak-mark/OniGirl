@@ -35,20 +35,22 @@ public class PauseMenu : IScene
 
     private Action _exitGame;
 
-    
-
-
-
+    private Action _saveGame;
 
     
-    public PauseMenu(ContentManager contentManager,SceneManager sceneManager, Action exitGame,int screenWidth, int screenHeight)
+
+
+
+
+    
+    public PauseMenu(ContentManager contentManager,SceneManager sceneManager, Action exitGame,Action saveGame,int screenWidth, int screenHeight)
     {
         this.contentManager = contentManager;
         this.sceneManager = sceneManager;
         this._exitGame = exitGame;
         this._screenWidth = screenWidth;
         this._screenHeight = screenHeight;
-
+        this._saveGame = saveGame;
      
 
         centerScreen= new Vector2(
@@ -103,6 +105,7 @@ public class PauseMenu : IScene
         };
 
         resumeButton.Click += ResumeButton_Click;
+        saveButton.Click += SaveButton_Click;
         mainMenuButton.Click += MainMenuButton_Click;
         quitButton.Click += QuitButton_Click;
 
@@ -115,6 +118,12 @@ public class PauseMenu : IScene
           mainMenuButton,
           quitButton  
         };
+    }
+
+    public void SaveButton_Click(object sender, System.EventArgs e)
+    {
+        Console.WriteLine("Game saved");
+        _saveGame();
     }
 
     public void ResumeButton_Click(object sender, System.EventArgs e )

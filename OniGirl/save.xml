@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfEntityData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <EntityData>
+    <Type>Player</Type>
+    <Position>
+      <X>1991</X>
+      <Y>1952</Y>
+    </Position>
+    <HP>4</HP>
+  </EntityData>
+  <EntityData>
+    <Type>Skull</Type>
+    <Position>
+      <X>612.5</X>
+      <Y>850</Y>
+    </Position>
+    <HP>4</HP>
+  </EntityData>
+</ArrayOfEntityData>

@@ -3,9 +3,8 @@ using OniGirl.Physics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-
-
-
+using System.Collections.Generic;
+using System;
 
 public class SceneLevel0 : IScene
 {
@@ -69,7 +68,7 @@ public class SceneLevel0 : IScene
 
     private TileMap _tileMg;
 
-     private TileMap _tileCollisions;
+    private TileMap _tileCollisions;
 
 
 
@@ -126,6 +125,43 @@ public class SceneLevel0 : IScene
         sceneObjects.Player = _oniGirl;
     }
 
+    public void SaveGame()
+    {
+        sceneObjects.Save();
+    }
+
+    public void LoadGame()
+    {
+        List<EntityData> savedData = SaveSystem.Load();
+
+        if(savedData == null)
+        {
+            Console.WriteLine("CORRUPT SAVE");
+            return;
+        }
+
+        sceneObjects.Clear();
+
+        foreach(var data in savedData)
+        {
+            Vector2 savedPosition = data.Position;
+
+            switch(data.Type)
+            {
+                case "Player":
+                    _oniGirl.position = savedPosition;
+                    _oniGirl.CurrentHP = data.HP;
+                    sceneObjects.Spawn(_oniGirl);
+                    break;
+                case "Skull":
+                    _skull.position = savedPosition;
+                    _skull.currentHP = data.HP;
+                    sceneObjects.Spawn(_skull);
+                    break;
+            }
+        }
+    }
+
     public void Update(GameTime gt)
     {
         _oniGirl.HandleInput();
@@ -153,7 +189,7 @@ public class SceneLevel0 : IScene
 
         for (int i = 0; i < numHearts; i++)
         {
-            int heartValue = _oniGirl.currentHP - (i * 2);
+            int heartValue = _oniGirl.CurrentHP - (i * 2);
 
             TextureRegion tex;
             if (heartValue >= 2) tex = _fullHeart;

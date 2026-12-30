@@ -86,6 +86,25 @@ public class World
         }
     }
 
+    public void Save()
+    {
+        List<EntityData> data = new List<EntityData>();
+        foreach(var entity in _entities)
+        {
+            if(entity.IsDead) { continue; }
+
+            data.Add(new EntityData
+            {
+               Type = entity.GetType().Name,
+               Position = entity.position,
+               HP = entity is LivingEntity live ? live.CurrentHP : 0
+            });
+
+        }
+
+        SaveSystem.Save(data);
+    }
+
     //find the player
 
     public Player GetPlayer()
@@ -116,6 +135,12 @@ public class World
     public void Draw(SpriteBatch batch)
     {
         foreach (var e in _entities) e.Draw(batch);
+    }
+
+    public void Clear()
+    {
+        _entities.Clear();
+        _toAdd.Clear();
     }
 
     public void Spawn(Entity newEntity)

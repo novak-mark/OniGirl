@@ -10,7 +10,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 
-public class Player : PhysicsEntity
+public class Player : LivingEntity
 {
     const int LEG_W = 30;
     const int LEG_H = 8;
@@ -18,9 +18,6 @@ public class Player : PhysicsEntity
     const int CHEST_H = 64;
 
     private const float KNOCK_X   = 5f;   
-
-
-    private int _maxHP;
 
     private KeyboardState _currentKeyboard;
 
@@ -37,7 +34,7 @@ public class Player : PhysicsEntity
 
     public float groundY;
 
-    public int currentHP;
+   
 
     public bool is_dead;
 
@@ -84,10 +81,10 @@ public class Player : PhysicsEntity
 
     
 
-    public Player(TextureAtlas playerAtlas,int HP, Vector2 startPosition, float scaleFactor)
+    public Player(TextureAtlas playerAtlas,int HP, Vector2 startPosition, float scaleFactor) : base(HP)
     {
         this.playerAtlas = playerAtlas;
-        this._maxHP = HP;
+   
        
 
         this.groundY = startPosition.Y;
@@ -102,7 +99,7 @@ public class Player : PhysicsEntity
         
 
 
-        currentHP = _maxHP;
+       
 
         playerEffect = SpriteEffects.None;
 
@@ -181,8 +178,8 @@ public class Player : PhysicsEntity
 
     public void TakeDMG(int DMG, float sourceX,float force = KNOCK_X)
     {
-        currentHP -= DMG;
-        if(currentHP <= 0)
+        CurrentHP -= DMG;
+        if(CurrentHP <= 0)
         {
             SwitchState(deathState);
             Console.WriteLine("player is dead");
@@ -199,10 +196,10 @@ public class Player : PhysicsEntity
 
     public void Heal(int amount)
     {
-        currentHP += amount;
-        if(currentHP >= _maxHP)
+        CurrentHP += amount;
+        if(CurrentHP >= this.MaxHP)
         {
-            currentHP = _maxHP;
+            CurrentHP = this.MaxHP;
         }
     }
 

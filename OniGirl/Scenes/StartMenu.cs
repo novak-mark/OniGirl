@@ -80,21 +80,30 @@ public class StartMenu : IScene
 
         };
 
-        startButton.Click += StartButton_Click;
+        Button loadButton = new Button(buttonTexture,_font)
+        {
+            Position = buttonPos + new Vector2(0,40),
+            ButtonText = "Load game"
+        };
+
+        
 
         Button quitButton = new Button(buttonTexture,_font)
         {
-            Position = buttonPos + new Vector2(0,60),
+            Position = buttonPos + new Vector2(0,80),
             ButtonText = "Quit"
 
         };
 
+        startButton.Click += StartButton_Click;
+        loadButton.Click += LoadButton_Click;
         quitButton.Click += QuitButton_Click;
 
         
         buttons = new List<Component>()
         {
           startButton,
+          loadButton,
           quitButton  
         };
     }
@@ -103,6 +112,15 @@ public class StartMenu : IScene
     {
         sceneManager.AddScene(new SceneLevel0(contentManager,sceneManager,playerAtlas,gameAtlas,_viewport));
     }
+
+    public void LoadButton_Click(object sender,System.EventArgs e)
+    {
+        var level = new SceneLevel0(contentManager, sceneManager, playerAtlas, gameAtlas, _viewport);
+        sceneManager.AddScene(level);
+        level.LoadGame();
+    }
+
+    
 
     public void QuitButton_Click(object sender, System.EventArgs e )
     {

@@ -5,6 +5,8 @@ using System.Security.Cryptography.X509Certificates;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System.Diagnostics;
+using System.IO;
 using OniGirl.Physics;
 
 public class Game1 : Game
@@ -85,9 +87,9 @@ public class Game1 : Game
         gameAtlas = TextureAtlas.ReadFromFile(Content,"Content/gameAtlas.xml");
         
         //scenes:
-        _pauseMenu = new PauseMenu(Content,sceneManager,Exit,GraphicsDevice.PresentationParameters.BackBufferWidth,GraphicsDevice.PresentationParameters.BackBufferHeight);
+        _pauseMenu = new PauseMenu(Content,sceneManager,Exit,SaveGame,GraphicsDevice.PresentationParameters.BackBufferWidth,GraphicsDevice.PresentationParameters.BackBufferHeight);
 
-        _deathMenu = new DeathScreen(Content,sceneManager,Exit,GraphicsDevice.PresentationParameters.BackBufferWidth,GraphicsDevice.PresentationParameters.BackBufferHeight);
+        _deathMenu = new DeathScreen(Content,sceneManager,Exit,GraphicsDevice.PresentationParameters.BackBufferWidth,GraphicsDevice.PresentationParameters.BackBufferHeight,RestartLevel);
 
 
         sceneManager.AddScene(new StartMenu(Content,sceneManager,GraphicsDevice.Viewport,Exit,GraphicsDevice.PresentationParameters.BackBufferWidth,GraphicsDevice.PresentationParameters.BackBufferHeight));
@@ -198,6 +200,33 @@ public class Game1 : Game
 
 
         base.Update(gameTime);
+    }
+
+    private void SaveGame()
+    {
+        if (sceneManager.GetCurrentScene() is SceneLevel0 level)
+        {
+            level.SaveGame();
+        }
+    }
+
+    private void LoadGame()
+    {
+        if (sceneManager.GetCurrentScene() is SceneLevel0 level)
+        {
+            level.LoadGame();
+        }
+    }
+
+    private void RestartLevel()
+    {
+        sceneManager.Remove();  
+        var currentlevel = new SceneLevel0(Content, sceneManager, playerAtlas, gameAtlas,
+                                    GraphicsDevice.Viewport);
+        sceneManager.AddScene(currentlevel); 
+
+        GameGlobals.IsPlayerDead = false;
+        GameGlobals.Paused = false;
     }
 
     protected override void Draw(GameTime gameTime)

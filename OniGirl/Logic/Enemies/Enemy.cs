@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
-public abstract class Enemy : PhysicsEntity
+public abstract class Enemy : LivingEntity
 {
     protected EnemyState currentState;
     private int _maxHP;
@@ -33,7 +33,7 @@ public abstract class Enemy : PhysicsEntity
 
 
 
-    public Enemy(TextureAtlas gameAtlas,Vector2 startPosition, int HP,float scaleFactor)
+    public Enemy(TextureAtlas gameAtlas,Vector2 startPosition, int HP,float scaleFactor) : base(HP)
     {
         this.gameAtlas = gameAtlas;
         PhysicsBody.Position = startPosition;

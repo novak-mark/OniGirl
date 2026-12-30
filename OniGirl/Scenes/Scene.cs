@@ -10,7 +10,5 @@ public interface IScene
 {
     void Load();
     void Update(GameTime gt);
-    void Draw(SpriteBatch b);
-
-    
+    void Draw(SpriteBatch b); 
 }

@@ -29,6 +29,18 @@ public abstract class PhysicsEntity : Entity
     }
 
     public Vector2 velocity { get => PhysicsBody.Velocity; set => PhysicsBody.Velocity = value; }
-    public new Vector2 position { get => PhysicsBody.Position; set => PhysicsBody.Position = value; }
+    public override Vector2 position { get => PhysicsBody.Position; set => PhysicsBody.Position = value; }
     public override Rectangle Bounds => PhysicsBody.Bounds;
+}
+
+public abstract class LivingEntity : PhysicsEntity
+{
+    public int MaxHP { get; }
+    public int CurrentHP { get; set; }
+
+    public LivingEntity(int maxHP)
+    {
+        MaxHP = maxHP;
+        CurrentHP = MaxHP;
+    }
 }
