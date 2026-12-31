@@ -92,7 +92,7 @@ public class Game1 : Game
         _deathMenu = new DeathScreen(Content,sceneManager,Exit,GraphicsDevice.PresentationParameters.BackBufferWidth,GraphicsDevice.PresentationParameters.BackBufferHeight,RestartLevel);
 
 
-        sceneManager.AddScene(new StartMenu(Content,sceneManager,GraphicsDevice.Viewport,Exit,GraphicsDevice.PresentationParameters.BackBufferWidth,GraphicsDevice.PresentationParameters.BackBufferHeight));
+        sceneManager.AddScene(new StartMenu(Content,sceneManager,GraphicsDevice.Viewport,Exit,GraphicsDevice.PresentationParameters.BackBufferWidth,GraphicsDevice.PresentationParameters.BackBufferHeight,_graphics));
         
         //load tileData:
         /*

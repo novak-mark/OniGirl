@@ -15,6 +15,8 @@ public class StartMenu : IScene
 
     private ContentManager contentManager;
 
+    private readonly GraphicsDeviceManager _graphics;
+
     private Viewport _viewport;
 
     private SceneManager sceneManager;
@@ -36,14 +38,8 @@ public class StartMenu : IScene
     private List<Component> buttons;
 
     private Action _exitGame;
-
     
-
-
-
-
-    
-    public StartMenu(ContentManager contentManager,SceneManager sceneManager,Viewport viewport, Action exitGame,int screenWidth, int screenHeight)
+    public StartMenu(ContentManager contentManager,SceneManager sceneManager,Viewport viewport, Action exitGame,int screenWidth, int screenHeight,GraphicsDeviceManager graphics)
     {
         this.contentManager = contentManager;
         this.sceneManager = sceneManager;
@@ -51,6 +47,8 @@ public class StartMenu : IScene
         this._exitGame = exitGame;
         this._screenWidth = screenWidth;
         this._screenHeight = screenHeight;
+
+        this._graphics = graphics;
 
         this.playerAtlas = TextureAtlas.ReadFromFile(contentManager, "Content/playeratlas.xml");
         this.gameAtlas = TextureAtlas.ReadFromFile(contentManager,"Content/gameAtlas.xml");
@@ -86,17 +84,24 @@ public class StartMenu : IScene
             ButtonText = "Load game"
         };
 
+        Button optionsButton = new Button(buttonTexture,_font)
+        {
+            Position = buttonPos + new Vector2(0,80),
+            ButtonText = "Options"
+        };
+
         
 
         Button quitButton = new Button(buttonTexture,_font)
         {
-            Position = buttonPos + new Vector2(0,80),
+            Position = buttonPos + new Vector2(0,120),
             ButtonText = "Quit"
 
         };
 
         startButton.Click += StartButton_Click;
         loadButton.Click += LoadButton_Click;
+        optionsButton.Click += OptionButton_Click;
         quitButton.Click += QuitButton_Click;
 
         
@@ -104,6 +109,7 @@ public class StartMenu : IScene
         {
           startButton,
           loadButton,
+          optionsButton,
           quitButton  
         };
     }
@@ -118,6 +124,12 @@ public class StartMenu : IScene
         var level = new SceneLevel0(contentManager, sceneManager, playerAtlas, gameAtlas, _viewport);
         sceneManager.AddScene(level);
         level.LoadGame();
+    }
+
+    public void OptionButton_Click(object sender, System.EventArgs e)
+    {
+        var optionsMenu = new OptionsMenu(contentManager,sceneManager,_viewport,_screenWidth,_screenHeight,_graphics);
+        sceneManager.AddScene(optionsMenu);
     }
 
     

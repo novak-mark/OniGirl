@@ -10,6 +10,8 @@ public class GameGlobals
 
     public static int currentPlayerHP;
 
+    public static bool isFullScreen = false;
+
     public IScene currentScene;
 
     public static bool IsPlayerDead = false;
